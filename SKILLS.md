@@ -1,6 +1,6 @@
 # Catalog Skill
 
-> Tự sinh bởi `scripts/generate_catalog.py`. Tổng: **32 skill**. Đừng sửa tay.
+> Tự sinh bởi `scripts/generate_catalog.py`. Tổng: **33 skill**. Đừng sửa tay.
 
 | Skill | Mô tả |
 |---|---|
@@ -34,5 +34,6 @@
 | `schedule` | "Create or update a scheduled task that runs automatically. Use when the user says things like \"every day\", \"each morning\", \"remind me in an hour\", \"r... |
 | `skill-creator` | Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize a... |
 | `store-intel` | Phân tích chuyên sâu một Shopify store từ link WinningHunter — bao gồm store info, creative strategy, hook framework, ad copy structure, ad format, audience ... |
+| `store-teardown` | Teardown (mổ xẻ) toàn diện một store Shopify đối thủ chỉ từ domain — mô hình kinh doanh, danh mục & bậc giá, test giá A/B, họ thiết kế, ngách, sản phẩm bán c... |
 | `ui-ux-pro-max` | "UI/UX design intelligence for web and mobile. Searchable local database with 84 styles, 192 color palettes, 74 font pairings, 192 product types, 98 UX guide... |
 | `xlsx` | "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing... |

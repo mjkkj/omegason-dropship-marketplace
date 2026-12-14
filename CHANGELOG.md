@@ -10,6 +10,10 @@
 ### Changed
 - `docs/index.html`: cập nhật playbook v4 — thêm section Creative Strategy Hậu Andromeda, 3 skill creative (matrix-planner/bigger-swings/ad-clone-adapt), MCP Gethookd, đa kênh, plugin trỏ repo thật.
 
+## [1.4.0] - 2026-12-14
+### Added
+- Skill `store-teardown`: mổ xẻ store Shopify đối thủ từ domain (catalog JSON công khai + WinningHunter) → báo cáo artifact có ảnh sản phẩm/ảnh quảng cáo, đi sâu sản phẩm & sản phẩm đang lên, playbook copy cách làm + ngách. Kèm script kéo dữ liệu, thống kê catalog, rút ads, tải ảnh, đóng gói & kiểm tra trang.
+
 ## [1.3.0] - 2026-08-06
 ### Added
 - Skill `bigger-swings-writer`: viết concept/hook/kịch bản/ad copy đa dạng thật (chống lazy iteration) cho WF 06.
