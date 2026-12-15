@@ -1,6 +1,6 @@
 # Catalog Skill
 
-> Tự sinh bởi `scripts/generate_catalog.py`. Tổng: **33 skill**. Đừng sửa tay.
+> Tự sinh bởi `scripts/generate_catalog.py`. Tổng: **34 skill**. Đừng sửa tay.
 
 | Skill | Mô tả |
 |---|---|
@@ -11,6 +11,7 @@
 | `bigger-swings-writer` | Viết concept quảng cáo "cú xoay lớn" (bigger swings) — hook, angle, kịch bản & ad copy đầy đủ — đa dạng THẬT theo 4 cảm xúc (Human/Nostalgia/Savings/Social P... |
 | `brand-builder` | Build a complete, investor-grade brand kit for any DTC e-commerce brand — from strategy through 9-month execution plan — delivered as structured .md files. U... |
 | `clone-link-to-my-shopify` | Given ANY URL or uploaded HTML/JSX file, faithfully replicate the entire landing page as a Shopify product page that LOOKS like the source — same DOM structu... |
+| `competitor-store-plan` | Từ một bản teardown store đối thủ đã có (artifact của skill store-teardown, hoặc thư mục dữ liệu thô của nó), lập KẾ HOẠCH DỰNG STORE CẠNH TRANH đầy đủ: chiế... |
 | `creative-matrix-planner` | Từ một pid, dựng Ma trận Đa dạng Sáng tạo 4 trụ (Visual × Messaging × Persona × Format) và quota sản xuất theo bài toán volume/win-rate, rồi xuất một BATCH c... |
 | `docx` | "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: ... |
 | `dropship-orchestrator` | Điều phối 10 workflow Full-Stack Dropshipping từ research đến learning. Kích hoạt khi user nói về pipeline sản phẩm, "sản phẩm này đang ở bước nào", "chạy bư... |

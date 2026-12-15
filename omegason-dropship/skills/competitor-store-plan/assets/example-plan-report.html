@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<!-- Ví dụ bố cục trang báo cáo kế hoạch (store quilt, 12/2026). Ảnh và dữ liệu D không kèm theo: dùng để lấy cấu trúc mục và component, thay nội dung bằng kế hoạch mới. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kế hoạch store quilt</title>
+<meta name="claude:search" content="Kế hoạch dựng store quilt in theo đơn cạnh tranh với Little Quilt House: 10 template quilt gốc, ảnh mẫu tạo bằng AI, 6 hồ sơ ngách, 60 mẫu sản phẩm có ảnh quảng cáo, team 10 bot cho MausBot, xưởng in Pawdo, playbook Meta Pinterest Google, OKR tháng đầu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101413);--ink:light-dark(#151a18,#e9eeec);--mut:light-dark(#56615c,#9fada7);
+--soft:light-dark(#eef4f0,#171d1b);--line:light-dark(#d9e3dd,#2a3430);--card:light-dark(#ffffff,#161c1a);
+--deep:light-dark(#12392f,#0d2a23);--acc:light-dark(#b3245a,#ff7aa8);--ok:light-dark(#1b7a4b,#5fd39a);--warn:light-dark(#a15c00,#ffb85c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:800}
+h2{font-size:clamp(27px,3.5vw,40px);font-weight:800}
+h3{font-size:clamp(18px,2vw,22px);font-weight:600}
+p{margin:0 0 1em;max-width:72ch}
+a{color:var(--acc)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.soft{background:var(--soft)}
+.deep{background:var(--deep);color:#f1f6f3}
+.deep .mut{color:#b9cdc5}
+.mut{color:var(--mut)}.small{font-size:14px}.lead{font-size:clamp(17px,1.6vw,19px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.mos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.mos img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:4px;cursor:zoom-in}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 22px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25)}
+.fig b{display:block;font:800 clamp(28px,3.2vw,38px)/1 "Bricolage Grotesque",sans-serif}
+.fig span{font-size:14px;line-height:1.35;display:block;margin-top:6px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .sc{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+nav a:hover,nav a:focus-visible{background:var(--soft);outline:none}
+.g{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.g5{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card .tx b{font:600 17px/1.25 "Bricolage Grotesque",sans-serif}
+.card img{cursor:zoom-in}
+.meta{font-size:13.5px;color:var(--mut);line-height:1.45}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--ink);margin:2px 4px 2px 0}
+.tag.ok{background:var(--ok);color:light-dark(#fff,#062014)}.tag.warn{background:var(--warn);color:light-dark(#fff,#241400)}.tag.acc{background:var(--acc);color:light-dark(#fff,#2a0614)}
+.tp{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.tp img{aspect-ratio:5/6;object-fit:cover;width:100%}
+.tid{font:800 13px/1 Inter;letter-spacing:.06em;color:var(--acc)}
+.pt{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.pt li{padding-left:30px;position:relative}
+.pt li::before{content:"";position:absolute;left:0;top:.5em;width:16px;height:3px;background:var(--acc);border-radius:2px}
+.deep .pt li::before{background:#ff9ec0}
+.sw{display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin:6px 0 2px}
+.sw i{flex:1}
+.nh{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:34px 0 6px}
+.pim{aspect-ratio:5/6;background:var(--soft);overflow:hidden}
+.pim img{width:100%;height:100%;object-fit:cover}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:14px;color:var(--mut)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.deep th{color:#b9cdc5}.deep th,.deep td{border-color:rgba(255,255,255,.18)}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:15px;margin:16px 0}
+.note p:last-child{margin:0}
+.deep .note{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);border-left-color:#ff9ec0;color:#fff}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px}
+.flow span{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14.5px}
+.flow i{color:var(--mut);font-style:normal}
+.bot b{display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.okr h3{margin-bottom:.2em}
+.kr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kr:last-child{border:0}.kr span:last-child{font-weight:600;white-space:nowrap;color:var(--mut);font-size:13.5px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.cmp img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:6px;cursor:zoom-in}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;align-items:start}
+ul.plain{padding-left:1.1em;margin:.4em 0 0}
+ul.plain li{margin-bottom:6px}
+#lb{position:fixed;inset:0;background:rgba(8,12,10,.9);display:none;align-items:center;justify-content:center;z-index:20;padding:20px;cursor:zoom-out;flex-direction:column;gap:10px}
+#lb.on{display:flex}
+#lb img{max-height:86vh;max-width:min(94vw,1000px);border-radius:6px}
+#lb p{color:#fff;margin:0;font-size:14px;text-align:center;max-width:80ch}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="band deep">
+ <div class="in hero">
+  <div>
+   <p class="small mut" style="margin-bottom:10px">Dự án store quilt · bản dựng ngày 14/12/2026</p>
+   <h1>Một store quilt đẹp hơn và đúng hơn đối thủ</h1>
+   <p class="lead">Kế hoạch đầy đủ để cạnh tranh với Little Quilt House: thư viện template gốc, hồ sơ ngách sâu, các mẫu sản phẩm đầu tiên, team bot vận hành và mục tiêu tháng đầu. Mọi hình quilt trên trang này là thiết kế mới, tạo bằng model ảnh rồi ghép chữ bằng font thật.</p>
+   <div class="figs" id="figs"></div>
+  </div>
+  <div class="mos" id="mos"></div>
+ </div>
+</header>
+<nav aria-label="Mục lục"><div class="sc">
+ <a href="#chien-luoc">Chiến lược</a><a href="#template">10 template</a><a href="#ngach">Ngách và sản phẩm</a><a href="#day-chuyen">Dây chuyền</a><a href="#team">Team bot</a><a href="#xuong">Xưởng và lãi lỗ</a><a href="#kenh">Kênh bán</a><a href="#okr">OKR tháng đầu</a><a href="#quyet">Việc cần bạn quyết</a>
+</div></nav>
+
+<section class="band" id="chien-luoc"><div class="in">
+ <h2>Thắng họ ở đâu, học họ ở đâu</h2>
+ <div class="two">
+  <div>
+   <h3>Năm điểm mình làm khác</h3>
+   <ul class="pt">
+    <li><b>Bố cục có điểm nhấn.</b> Mỗi mẫu có một hình chính chiếm khoảng 30% diện tích. Đối thủ xếp 12–20 ô bằng nhau, rất rối khi xem trên điện thoại.</li>
+    <li><b>Dựa trên kiểu ráp quilt có thật.</b> Lone Star, Dresden plate, Baltimore album, attic windows. Người chơi quilt nhận ra ngay.</li>
+    <li><b>Đúng chi tiết ngách.</b> Mỗi ngách có danh sách chi tiết người trong nghề sẽ soi, và một cổng duyệt bắt buộc.</li>
+    <li><b>Chữ thật, cá nhân hóa được.</b> Chữ dựng bằng font, ghép sau khi tạo ảnh, nên thêm tên, năm, địa danh được.</li>
+    <li><b>Trung thực và ba kênh.</b> Ghi rõ thiết kế được in, đường chần là thật. Bán trên Meta, Pinterest và Google thay vì chỉ Meta.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Bố cục của đối thủ để so sánh</h3>
+   <div class="cmp" id="cmp"></div>
+   <p class="small mut" style="margin-top:8px">Ảnh sản phẩm của Little Quilt House, dùng để phân tích. Lưới ô đều nhau, cùng một tông kem, đỏ gạch, xanh navy cho mọi ngách.</p>
+   <h3 style="margin-top:18px">Bốn điều học theo họ</h3>
+   <ul class="plain small">
+    <li>Một chủ đề, nhiều cảnh, để người mua thấy "đúng con chó nhà mình".</li>
+    <li>Câu chữ ngắn trên chăn biến nó thành quà có thông điệp.</li>
+    <li>Tên sản phẩm là từ khóa ngách viết thẳng. Mẫu bán chạy thứ 2 của họ tên là "Electrical Lineworker".</li>
+    <li>Nhân mẫu thắng sang vỏ gối, khăn bàn.</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band soft" id="template"><div class="in">
+ <h2>Mười template gốc</h2>
+ <p class="lead">Mỗi sản phẩm là một template nhân với một ngách, một bảng vải và một câu chữ. Bên trái mỗi thẻ là bản vẽ hình học, bên phải là ảnh mẫu đầu tiên model tạo ra từ prompt của template đó. Bấm ảnh để phóng to.</p>
+ <div class="g g3" id="tpl"></div>
+ <div class="note"><p><b>Kết quả lô mẫu:</b> cả 10 ảnh đều ra đúng chất vải may và để trống vùng chữ. Ba ảnh có lỗi bố cục (hình chính nhỏ, màu nhạt, quilt gần vuông); bài học đã được ghi vào quy trình và áp dụng cho các lô sau.</p></div>
+ <h3 style="margin-top:28px">Chữ ghép bằng font thật</h3>
+ <p>Model chỉ vẽ banner trống. Chữ được dựng bằng script với hiệu ứng chỉ thêu, nên luôn đúng chính tả và đổi được cho từng khách.</p>
+ <div class="g g2"><div class="card"><img src="img/final_texas.jpg" alt="Mẫu Star Burst Texas đã ghép chữ" data-c="T07 Star Burst · Texas · chữ ghép bằng script" loading="lazy"></div><div class="card"><img src="img/final_cardinal.jpg" alt="Mẫu Stained Glass chim hồng y đã ghép chữ" data-c="T10 Stained Glass · chim hồng y · chữ ghép bằng script" loading="lazy"></div></div>
+</div></section>
+
+<section class="band" id="ngach"><div class="in">
+ <h2>Sáu ngách đầu tiên và các mẫu đã làm</h2>
+ <p class="lead">Sáu ngách này được chọn vì đều có mẫu trong 240 mẫu bán chạy của đối thủ. Mỗi ngách có một hồ sơ nghiên cứu sâu và 10 mẫu qua cổng duyệt 10 điểm, đủ cho một lô test 10 quảng cáo. Ảnh dưới đây là ảnh quảng cáo: tấm chăn treo phẳng trong bối cảnh liên quan gián tiếp tới thiết kế. Bấm vào ảnh để xem ghi chú duyệt.</p>
+ <p class="small mut">Agent đã soi và sửa nhiều chỗ vô lý (chim mái vẽ sai mặt, bồ nông đi bộ giữa trời, lồng cà chua lộn ngược), nhưng chưa có người trong nghề nào xem các mẫu. Mỗi ngách còn 5–10 chi tiết ghi là "cần người trong nghề xem" trong báo cáo duyệt. Hình chính của khoảng một phần ba số mẫu mới nhỏ hơn mức 30% đã đặt ra.</p>
+ <div id="niches"></div>
+ <div class="note"><p><b>Giới hạn của phần nghiên cứu:</b> ngân sách tìm kiếm web của phiên đã hết giữa chừng và nhiều trang nguồn bị chặn, nên phần lớn số liệu và câu trích mới lấy từ đoạn trích kết quả tìm kiếm, chưa đọc trang gốc. Mỗi hồ sơ có danh sách việc cần kiểm lại ở cuối. Slogan là câu mới viết, chưa kiểm tra nhãn hiệu. Chi tiết nghề và giống vật cần một người trong ngành xem lại trước khi in.</p></div>
+</div></section>
+
+<section class="band soft" id="day-chuyen"><div class="in">
+ <h2>Dây chuyền làm một mẫu</h2>
+ <div class="flow"><span>Hồ sơ ngách</span><i>→</i><span>Concept + prompt</span><i>→</i><span>Tạo ảnh 2K</span><i>→</i><span>Cắt mép, xem ảnh</span><i>→</i><span>Cổng duyệt 10 điểm</span><i>→</i><span>Ghép chữ</span><i>→</i><span>Hồ sơ sản phẩm</span><i>→</i><span>File thiết kế 10:11</span><i>→</i><span>File in 5000 × 5500 khi có đơn</span></div>
+ <div class="two" style="margin-top:20px">
+  <div>
+   <h3>Đã chạy thật trong phiên này</h3>
+   <ul class="plain">
+    <li>Model <code>fal-ai/nano-banana-pro</code>, cỡ 2K, khoảng $0.15 và 25–30 giây mỗi ảnh.</li>
+    <li>Script tạo ảnh hàng loạt, script cắt mép và ghép chữ, 11 font mã nguồn mở.</li>
+    <li>Tổng chi tạo và sửa ảnh đến lúc dựng trang: <b id="cost"></b>, chưa gồm phí phóng to file in.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Chưa làm</h3>
+   <ul class="plain">
+    <li>Ảnh trong phòng và video ngắn cho quảng cáo.</li>
+    <li>Chế độ ghép mô-đun (hình học chính xác tuyệt đối) cho mẫu thắng.</li>
+   </ul>
+  </div>
+ </div>
+ <h3 style="margin-top:28px">File thiết kế theo template của xưởng Pawdo</h3>
+ <div class="two">
+  <div>
+   <p>Template của Pawdo yêu cầu file 5000 × 5500 px (tỷ lệ 10:11), hình phủ kín toàn bộ, và nội dung chính nằm trong vùng an toàn cách mỗi mép 412 px.</p>
+   <p><b>Mình tách hai mức an toàn:</b> chữ giữ trong khung 412 px của xưởng; hình và họa tiết được ra tới cách mép 250 px. Mức 250 px chưa được xưởng xác nhận.</p>
+   <ul class="plain">
+    <li><b>Mẫu mới</b> được tạo ngay ở tỷ lệ 10:11: model vẽ lên một bản vẽ bố cục có hình trong giới hạn 250 px và vùng chữ trong khung 412 px; dải ngoài là viền của chính tấm chăn.</li>
+    <li><b>24 mẫu đầu</b> (tỷ lệ 4:5) vẫn in được: script thu tấm chăn cho vừa giới hạn 250 px và phủ vải trơn đúng màu mép bo ra phần còn lại. Hai bên vẫn có dải trơn rộng khoảng 10% vì tấm chăn 4:5 hẹp hơn khổ in.</li>
+    <li><b>File in chỉ tạo khi có đơn.</b> Bình thường script chỉ xuất file thiết kế 2000 × 2200 px, không tốn tiền.</li>
+   </ul>
+  </div>
+  <div class="card"><img src="img/pawdo_template.jpg" alt="Template vùng an toàn của Pawdo" data-c="File template của xưởng Pawdo: vùng an toàn là khung nét đứt" loading="lazy"><div class="tx"><span class="meta">File template của xưởng: khung nét đứt là vùng an toàn</span></div></div>
+ </div>
+ <h3 style="margin-top:22px">Hai mẫu thử tạo thẳng ở tỷ lệ 10:11</h3>
+ <p class="small mut">Khung xanh lá là khung 412 px của xưởng (giới hạn của chữ), khung cam là giới hạn của hình (250 px), khung xanh dương là vùng chữ. Ở mẫu trang trại bò, script đã thu hình còn 96% để nhãn chữ vào trong khung xanh lá.</p>
+ <div class="g g2" id="native"></div>
+ <h3 style="margin-top:22px">Ba mẫu cũ tỷ lệ 4:5 đặt theo hai mức an toàn</h3>
+ <p class="small mut">Đây là file thiết kế 2000 × 2200 px; mọi vùng chữ nằm trong khung xanh lá. Ba file in 5000 × 5500 px làm trước đó vẫn theo lề cũ 412 px cho cả hình; file in theo lề mới sẽ tạo khi có đơn. Chưa có mẫu in thật để kiểm màu, độ nét và lề cắt trên vải.</p>
+ <div class="g g3" id="proofs"></div>
+</div></section>
+
+<section class="band deep" id="team"><div class="in">
+ <h2>Team mười bot cho MausBot</h2>
+ <p class="lead">Mỗi bot giữ một mảng việc. Con người duyệt mọi quyết định về tiền, giá và việc đăng bán. Gói nhập gồm 10 bot, 4 phòng chat, 13 routine, 6 playbook và 10 skill.</p>
+ <div class="flow"><span>Nora</span><i>→</i><span>Theo</span><i>→</i><span>Pixel</span><i>→</i><span>Quinn</span><i>→</i><span>Lena</span><i>→</i><span>Ava, Pia</span><i>→</i><span>Dex</span><i>→</i><span>Maya</span><i>→</i><span>Bạn duyệt</span></div>
+ <div class="g g4" id="bots" style="margin-top:18px"></div>
+ <div class="note"><p><b>Gói chưa được nhập thử trên máy cài MausBot thật.</b> Định dạng được viết theo tài liệu và mã nguồn của OpenMausBot. MausBot không cho gói mang theo model, quyền, app kết nối hay khóa, nên sau khi nhập còn khoảng 40 phút làm tay; các bước nằm trong README của gói.</p></div>
+ <h3 style="margin-top:26px">Lịch chạy tự động (giờ Việt Nam)</h3>
+ <div class="scroll"><table><thead><tr><th>Giờ</th><th>Bot</th><th>Việc</th></tr></thead><tbody id="rout"></tbody></table></div>
+</div></section>
+
+<section class="band" id="xuong"><div class="in">
+ <h2>Xưởng in và lãi lỗ</h2>
+ <p class="lead">Xưởng đang dùng: Pawdo, sản phẩm Blanket Quilt (Diamond Quilting), do bạn chọn. Chất liệu polyester, chần quả trám chỉ trắng, in một mặt. Giá đã gồm phí ship tới Mỹ.</p>
+ <div class="scroll"><table><thead><tr><th>Cỡ (inch)</th><th>Giá vốn tới tay khách</th><th>Giá mở bán</th><th>Biên gộp</th><th>ROAS hòa vốn</th></tr></thead><tbody>
+  <tr><td>Throw 55×60</td><td class="n">$23.54</td><td class="n">$79.95</td><td class="n">70,6%</td><td class="n">1,49</td></tr>
+  <tr><td>Twin 60×70</td><td class="n">$25.07</td><td class="n">$89.95</td><td class="n">72,1%</td><td class="n">1,45</td></tr>
+  <tr><td>Queen 70×80</td><td class="n">$29.86</td><td class="n">$99.95</td><td class="n">70,1%</td><td class="n">1,49</td></tr>
+  <tr><td>King 80×90</td><td class="n">$36.45</td><td class="n">$109.95</td><td class="n">66,8%</td><td class="n">1,57</td></tr>
+  <tr><td>Super King 91×102</td><td class="n">$44.25</td><td class="n">$129.95</td><td class="n">65,9%</td><td class="n">1,59</td></tr>
+ </tbody></table></div>
+ <p class="small mut" style="margin-top:8px">Giá vốn là giá món đầu tiên giao tới Mỹ, đọc từ trang sản phẩm của Pawdo ngày 14/12/2026. ROAS hòa vốn tính sau phí thanh toán 2,9% + $0.30. Chưa rõ giá đã gồm thuế nhập khẩu hay chưa.</p>
+ <div class="g g3" style="margin-top:14px">
+  <div class="note"><p><b>Biên lợi nhuận rộng hơn.</b> Rẻ hơn Merchize khoảng $8 mỗi chăn Throw. Bán bằng giá thấp của đối thủ ($69.95) vẫn đạt biên gộp 66,3%.</p></div>
+  <div class="note"><p><b>Xưởng ghi không khuyến nghị giặt máy.</b> Phải hỏi lại xưởng cách giặt và ghi rõ trong mô tả sản phẩm. Đường chần quả trám chỉ trắng sẽ chạy đè lên hình.</p></div>
+  <div class="note"><p><b>Độ nét cần kiểm bằng mẫu thật.</b> File 5000 px in lên chăn rộng 55 inch chỉ khoảng 91 điểm ảnh mỗi inch. Cần hỏi xưởng có nhận file lớn hơn không.</p></div>
+ </div>
+</div></section>
+
+<section class="band soft" id="kenh"><div class="in">
+ <h2>Ba kênh bán hàng</h2>
+ <div class="g g3">
+  <div class="card"><div class="tx"><b>Meta</b><span class="meta">Kênh chính để tìm mẫu thắng</span>
+   <ul class="plain small"><li>Mỗi ngách một lô test: 1 campaign CBO, 1 ad set nhắm rộng, 10 mẫu, mỗi mẫu một ảnh treo chăn trong bối cảnh.</li><li>Ba creative mỗi mẫu: ảnh phẳng, cận cảnh có chữ, video 8–12 giây.</li><li>Caption 3 câu nói với người mua, lấy cảm xúc từ hồ sơ ngách.</li><li>Dừng, giữ, tăng ngân sách theo quy tắc 37% bên dưới.</li></ul></div></div>
+  <div class="card"><div class="tx"><b>Pinterest</b><span class="meta">Khoảng trống: đối thủ gần như không có mặt</span>
+   <ul class="plain small"><li>12 bảng theo ngách, theo template, theo dịp.</li><li>10–15 pin mỗi ngày; tiêu đề pin là từ khóa người ta tìm.</li><li>Pin giải thích từng kiểu quilt để hút người chơi quilt.</li><li>Đánh giá quảng cáo theo cửa sổ 14 ngày.</li></ul></div></div>
+  <div class="card"><div class="tx"><b>Google</b><span class="meta">Bắt người đang tìm mua</span>
+   <ul class="plain small"><li>Feed sạch: từ khóa ngách đứng đầu tiêu đề, nhãn tùy chỉnh theo ngách và template.</li><li>Bắt đầu bằng Standard Shopping để thấy truy vấn thật.</li><li>Search cho từ khóa ý định mua cao của từng ngách.</li><li>Chặn sẵn người tìm mẫu tự may: pattern, tutorial, fabric, kit.</li></ul></div></div>
+ </div>
+
+ <h3 style="margin-top:28px">Quy tắc 37%: khi nào dừng, giữ, tăng ngân sách Meta</h3>
+ <p>Dựng từ quy luật 37% (bài toán dừng tối ưu) theo video chủ store chỉ định. Mỗi vòng test chia hai pha: <b>pha Nhìn</b> là 37% đầu, ngân sách chia đều, không tăng, không so sánh; hết pha này ứng viên tốt nhất thành <b>mốc</b>. <b>Pha Nhảy</b> là phần còn lại: ứng viên nào vượt mốc và đạt ngưỡng của Omegason thì được tăng 20% mỗi 48 giờ.</p>
+ <div class="scroll"><table><thead><tr><th>Cấp</th><th>Ứng viên</th><th>Pha Nhìn</th><th>Điểm xét</th></tr></thead><tbody>
+  <tr><td>Ngách</td><td>6 ngách chạy song song, cộng ngách dự bị</td><td>8 ngày đầu của vòng 20 ngày</td><td class="n">$185</td></tr>
+  <tr><td>Campaign</td><td>campaign test $500 của một ngách</td><td>$185 đầu của campaign</td><td class="n">$100</td></tr>
+  <tr><td>Ad set</td><td>3 tệp khán giả mỗi ngách</td><td>1 ad set nhắm rộng</td><td class="n">$100</td></tr>
+  <tr><td>Ad</td><td>12 quảng cáo mỗi ngách</td><td>4 quảng cáo ảnh phẳng đầu</td><td class="n">$37</td></tr>
+ </tbody></table></div>
+ <p class="small mut" style="margin-top:14px">Mô phỏng 8.000 lần với ngân sách tháng đầu ($3.000, 6 ngách, 20 ngày; chi phí mỗi đơn thật trung vị $100 là giả định):</p>
+ <div class="scroll"><table><thead><tr><th>Cách chạy</th><th>Tiền chi</th><th>Lãi gộp sau quảng cáo</th><th>Ngách tốt bị dừng oan</th><th>Ngách lỗ còn chạy cuối vòng</th></tr></thead><tbody>
+  <tr><td>Chia đều, không quy tắc</td><td class="n">$3.000</td><td class="n">−$974</td><td class="n">0%</td><td class="n">100%</td></tr>
+  <tr><td>Pha Nhìn 10%</td><td class="n">$1.703</td><td class="n">−$269</td><td class="n">23%</td><td class="n">7%</td></tr>
+  <tr><td><b>Pha Nhìn 37%</b></td><td class="n">$2.256</td><td class="n">−$502</td><td class="n">13%</td><td class="n">10%</td></tr>
+  <tr><td>Pha Nhìn 70%</td><td class="n">$2.539</td><td class="n">−$724</td><td class="n">10%</td><td class="n">12%</td></tr>
+ </tbody></table></div>
+ <p class="small mut">Quy tắc giảm khoảng một nửa số lỗ của tháng test so với chia đều. 37% không phải mức lỗ ít nhất: pha Nhìn ngắn hơn lỗ ít hơn nhưng dừng oan ngách tốt nhiều hơn. Chưa đọc được nội dung video vì YouTube chặn bằng trang kiểm tra robot; chưa có số liệu quảng cáo thật.</p>
+
+ <h3 style="margin-top:28px">Test design ảnh phẳng: chấm điểm 4 chỉ số, so với mốc theo tuổi</h3>
+ <p>Một lô test là 1 campaign CBO, 1 ad set, 10 ad ảnh phẳng, $53 mỗi ngày trong 14 ngày. Mỗi ad nhận một điểm từ CPM, CTR, CPC, CPP so với <b>mốc cùng tuổi</b> (1, 7, 14, 30 ngày); mốc là số liệu gộp của 37% ad tốt nhất đã test. Điểm 100 là ngang mốc.</p>
+ <div class="scroll"><table><thead><tr><th>Ngày</th><th>Việc</th><th>Quy tắc</th></tr></thead><tbody>
+  <tr><td>1</td><td>Theo dõi</td><td>Chấm điểm để xem, không tắt ad</td></tr>
+  <tr><td>7</td><td>Cắt</td><td>Giữ 4 ad điểm cao nhất, tắt 6</td></tr>
+  <tr><td>14</td><td>Kết luận</td><td>Từ 85 điểm và từ 2 đơn là mẫu thắng</td></tr>
+  <tr><td>30</td><td>Theo dõi ad thắng</td><td>So với mốc 30 ngày trong campaign scale (chưa mô phỏng)</td></tr>
+ </tbody></table></div>
+ <p class="small mut" style="margin-top:14px">Mô phỏng 8.000 lô. "Tổng" = lãi gộp 14 ngày test + lãi kỳ vọng khi chạy tiếp mỗi mẫu được chọn thêm $500:</p>
+ <div class="scroll"><table><thead><tr><th>Cách làm</th><th>Tổng mỗi lô</th><th>Chọn đúng</th><th>Bắt được mẫu thắng thật</th></tr></thead><tbody>
+  <tr><td>Để Meta tự chọn (2 ad chi nhiều nhất)</td><td class="n">$579</td><td class="n">57%</td><td class="n">44%</td></tr>
+  <tr><td>Chỉ nhìn CTR</td><td class="n">$667</td><td class="n">61%</td><td class="n">43%</td></tr>
+  <tr><td>Chỉ nhìn CPP</td><td class="n">$580</td><td class="n">58%</td><td class="n">44%</td></tr>
+  <tr><td><b>Điểm 4 chỉ số, ngày 7 giữ 4, thắng từ 85</b></td><td class="n">$737</td><td class="n">79%</td><td class="n">39%</td></tr>
+  <tr><td>Chọn đúng hoàn toàn (không thể đạt)</td><td class="n">$969</td><td class="n">100%</td><td class="n">100%</td></tr>
+ </tbody></table></div>
+ <p class="small mut">Ba điều mô phỏng cho thấy: CPP chỉ nên chiếm 20–30% trọng số vì mỗi ad chỉ có 0–2 đơn; Meta chỉ cho khoảng 2,5 trong 10 ad chi tới $37 ở ngày 7, nên $37 là mức trung bình của cả lô; tách mốc theo tuổi không đổi kết quả khi các ad cùng tuổi. Chưa có số liệu quảng cáo thật.</p>
+</div></section>
+
+<section class="band" id="okr"><div class="in">
+ <h2>OKR tháng đầu: 15/12 đến 14/1</h2>
+ <p class="lead">Tháng đầu là tháng dựng hệ thống và tìm mẫu thắng, chưa phải tháng lấy lãi.</p>
+ <div class="g g2 okr" id="okrs"></div>
+ <h3 style="margin-top:28px">Lịch 30 ngày</h3>
+ <div class="scroll"><table><thead><tr><th>Tuần</th><th>Ngày</th><th>Trọng tâm</th><th>Cột mốc</th></tr></thead><tbody>
+  <tr><td>1</td><td class="n">15–21/12</td><td>Nền móng</td><td>Chốt tên thương hiệu; nhập team bot; dựng khung store; đặt mẫu thử; 24 mẫu đầu qua cổng duyệt</td></tr>
+  <tr><td>2</td><td class="n">22–28/12</td><td>Danh mục và mở bán</td><td>72 mẫu lên store; đo lường xong; bật 6 chiến dịch test trên Meta</td></tr>
+  <tr><td>3</td><td class="n">29/12–4/1</td><td>Lọc và mở kênh</td><td>Lọc lần 1 trên Meta; bật Shopping và Pinterest; thêm 4 ngách; nhận mẫu thử</td></tr>
+  <tr><td>4</td><td class="n">5–14/1</td><td>Nhân mẫu thắng</td><td>Nhân mẫu thắng sang template và ngách khác; sản phẩm đi kèm; chuẩn bị Valentine</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section class="band deep" id="quyet"><div class="in">
+ <h2>Năm việc cần bạn quyết</h2>
+ <div class="scroll"><table><thead><tr><th>Việc</th><th>Vì sao cần sớm</th><th>Đề xuất</th></tr></thead><tbody>
+  <tr><td><b>Tên thương hiệu và tên miền</b></td><td>Không có thì chưa dựng được store và tài khoản quảng cáo</td><td>Chốt trước ngày 3</td></tr>
+  <tr><td><b>Ngân sách tháng đầu</b></td><td>OKR đang giả định $4.000 quảng cáo và $500 mẫu thử, công cụ</td><td>Xác nhận hoặc sửa</td></tr>
+  <tr><td><b>Mức giá bán</b></td><td>Với giá vốn Pawdo, cả giá cao ($79.95) lẫn giá thấp ($69.95) cho chăn Throw đều đạt ngưỡng 60%</td><td>Chọn giá cao để có biên, hoặc giá thấp để cạnh tranh trực tiếp</td></tr>
+  <tr><td><b>Đặt mẫu thử ở Pawdo</b></td><td>Chất lượng in thật, đường chần quả trám và cách giặt là rủi ro lớn nhất</td><td>Đặt 3 mẫu ngay tuần 1; đã có sẵn 3 file in thử</td></tr>
+  <tr><td><b>Người trong nghề xem lại mẫu</b></td><td>Người nhận quà sẽ soi chi tiết nghề và giống vật</td><td>Tìm một người cho mỗi ngách: thợ đường dây, người nuôi bò, người nuôi dachshund</td></tr>
+ </tbody></table></div>
+ <h3 style="margin-top:28px">Các file của dự án</h3>
+ <p class="mut">Toàn bộ tài liệu, script, hồ sơ ngách, ảnh và gói team bot nằm trong file nén gửi kèm trong khung chat. Trang này chỉ là bản tóm tắt để xem nhanh.</p>
+</div></section>
+
+<div id="lb" role="dialog" aria-label="Xem ảnh"><img alt=""><p></p></div>
+<script>
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const allP=D.niches.flatMap(n=>n.prods);
+$('#figs').innerHTML=[['10','template quilt gốc, đủ ảnh mẫu'],['6','hồ sơ ngách sâu'],[String(D.total),'mẫu sản phẩm đầu tiên, '+allP.filter(p=>p.st==='ok').length+' mẫu qua cổng duyệt'],['10','bot trong gói MausBot']].map(f=>`<div class="fig"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+const mosImgs=[...allP.filter(p=>p.st!=='raw'&&p.st!=='bad').map(p=>[p.img,p.sku]),...D.templates.map(t=>[t.pilot,t.id+' '+t.en])].slice(0,10);
+$('#mos').innerHTML=mosImgs.map(m=>`<img src="${m[0]}" alt="${esc(m[1])}" data-c="${esc(m[1])}">`).join('');
+$('#cmp').innerHTML=D.cmp.filter(Boolean).map(c=>`<img src="${c}" alt="Mẫu của Little Quilt House" data-c="Mẫu của Little Quilt House (ảnh đối thủ, dùng để so sánh)" loading="lazy">`).join('');
+$('#tpl').innerHTML=D.templates.map(t=>`<div class="card"><div class="tp"><img src="${t.bp}" alt="Bản vẽ ${t.id}" data-c="${t.id} ${esc(t.en)} · bản vẽ hình học" loading="lazy"><img src="${t.pilot}" alt="Ảnh mẫu ${t.id}" data-c="${t.id} ${esc(t.en)} · ảnh mẫu đầu tiên" loading="lazy"></div><div class="tx"><span class="tid">${t.id}</span><b>${esc(t.en)} · ${esc(t.vi)}</b><span class="meta"><b>Gốc:</b> ${esc(t.basis)}</span><span class="meta"><b>Hợp với:</b> ${esc(t.best)}</span><span class="meta"><b>Ảnh mẫu:</b> ${esc(t.note)}</span></div></div>`).join('');
+$('#niches').innerHTML=D.niches.map(n=>`<div class="nh"><h3 style="margin:0">${esc(n.name)}</h3><span class="tag">${n.words.toLocaleString('vi-VN')} từ nghiên cứu</span><span class="tag">${n.prods.filter(p=>p.st==='ok').length}/${n.prods.length} mẫu qua cổng duyệt</span></div>
+<div class="two"><div><p class="small"><b>Bằng chứng từ đối thủ:</b> ${esc(n.ev)}</p><p>${esc(n.ins)}</p></div><div><span class="meta"><b>Bảng vải:</b> ${esc(n.pal)}</span><div class="sw">${n.cols.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div><span class="meta">${n.cols.join(' · ')}</span></div></div>
+<div class="g g4" style="margin-top:12px">${n.prods.length?n.prods.map(p=>`<div class="card"><div class="pim"><img src="${p.img}" alt="${esc(p.sku)}" data-c="${esc(p.sku+(p.title?' · '+p.title:'')+(p.notes?' · Ghi chú duyệt: '+p.notes:''))}" loading="lazy"></div><div class="tx"><span class="tid">${esc(p.sku)} · ${esc(p.t)}</span>${p.title?`<b>${esc(p.title.split(' – ').pop())}</b>`:''}${p.slogan?`<span class="meta">“${esc(p.slogan)}”</span>`:''}<span>${({ok:'<span class="tag ok">Qua cổng duyệt</span>',bad:'<span class="tag warn">Còn lỗi, xem ghi chú</span>',text:'<span class="tag acc">Đã ghép chữ</span><span class="tag warn">Chưa có báo cáo duyệt</span>',raw:'<span class="tag warn">Ảnh gốc, chưa ghép chữ</span>'})[p.st]}${p.pers?'<span class="tag acc">Cá nhân hóa</span>':''}</span></div></div>`).join(''):'<p class="mut">Chưa có mẫu: agent sản xuất của ngách này bị dừng trước khi tạo ảnh.</p>'}</div>`).join('');
+$('#native').innerHTML=D.native.filter(Boolean).map((p,i)=>`<div class="card"><img src="${p}" alt="Mẫu thử 10:11" data-c="Mẫu thử tạo ở tỷ lệ 10:11 theo hai mức an toàn" loading="lazy"><div class="tx"><span class="meta">${['T07 Star Burst · Texas','T06 Landscape Panorama · trang trại bò'][i]}</span></div></div>`).join('');
+$('#proofs').innerHTML=D.proofs.filter(Boolean).map((p,i)=>`<div class="card"><img src="${p}" alt="Bản xem trước file thiết kế" data-c="Bản xem trước file thiết kế ${['DAC-T01-004','CAR-T10-001','LIN-T06-001'][i]}" loading="lazy"><div class="tx"><span class="meta">${['DAC-T01-004 · Dachshund, có tên','CAR-T10-001 · Chim hồng y tưởng nhớ','LIN-T06-001 · Thợ đường dây'][i]}</span></div></div>`).join('');
+$('#cost').textContent='$'+D.cost.toFixed(2);
+const B=[['Maya','Điều phối','#8b5cf6','OKR, chia việc, bản tin sáng, gom yêu cầu duyệt'],['Nora','Nghiên cứu ngách','#14b8a6','Hồ sơ ngách, đề xuất ngách tuần sau'],['Theo','Giám đốc nghệ thuật','#f97316','Template, bảng vải, viết prompt'],['Pixel','Sản xuất thiết kế','#ec4899','Tạo ảnh, ghép chữ, file in'],['Quinn','Kiểm định','#ef4444','Cổng duyệt ảnh và trang sản phẩm'],['Lena','Sản phẩm và store','#22c55e','Trang sản phẩm, collection, giá'],['Sam','Xưởng in, đơn hàng','#94a3b8','Xưởng, mẫu thử, đơn, khách'],['Ava','Quảng cáo Meta','#3b82f6','Chiến dịch, creative, caption'],['Pia','Pinterest và Google','#fb7185','Pin, feed, Shopping, Search, SEO'],['Dex','Số liệu và đối thủ','#06b6d4','Bản tin ngày, dừng/giữ/tăng, báo cáo đối thủ']];
+$('#bots').innerHTML=B.map(b=>`<div class="card bot" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)"><div class="tx"><b><i class="dot" style="background:${b[2]}"></i>${b[0]}</b><span class="small" style="font-weight:600">${b[1]}</span><span class="small mut">${b[3]}</span></div></div>`).join('');
+const R=[['07:30 hằng ngày','Dex','Bản tin số liệu ngày'],['08:30 hằng ngày','Maya','Bản tin sáng và danh sách cần duyệt'],['09:30 hằng ngày','Ava','Kiểm tra quảng cáo Meta'],['10:00 thứ Hai–thứ Bảy','Pixel','Lô sản xuất thiết kế'],['11:00 hằng ngày','Sam','Theo dõi đơn hàng'],['13:00 thứ Hai, Tư, Sáu','Pia','Lên lịch pin Pinterest'],['14:00 thứ Hai–thứ Bảy','Quinn','Duyệt chất lượng'],['16:00 thứ Hai–thứ Bảy','Lena','Đăng sản phẩm nháp'],['09:00 thứ Hai','Pia','Sức khỏe feed Google và Pinterest'],['09:00 thứ Hai','Maya','Rà OKR tuần'],['10:00 thứ Ba','Nora','Đề xuất ngách tuần sau'],['10:00 thứ Năm','Dex','Theo dõi đối thủ'],['15:00 thứ Sáu','Dex','Rà soát dừng, giữ, tăng']];
+$('#rout').innerHTML=R.map(r=>`<tr><td class="n">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const O=[['O1 · Store chạy thật và đáng tin',[['Store mở bán: thương hiệu, 6 collection, chính sách, thanh toán','ngày 10'],['Đo lường đủ trên Meta, GA4, Pinterest','ngày 10'],['Trang sản phẩm tải dưới 2,5 giây trên điện thoại','ngày 12'],['3 mẫu thử từ xưởng, điểm in từ 8/10','nhận ngày 21'],['Xưởng trả lời đủ câu hỏi về file in','ngày 7']]],
+['O2 · Danh mục đẹp và đúng',[['10 template có bản vẽ, prompt chuẩn, ảnh mẫu','ngày 5'],['10 hồ sơ ngách (6 đã xong)','ngày 24'],['120 mẫu chăn đang bán, đã qua cổng duyệt','ngày 24'],['Từ 60% ảnh đạt cổng duyệt ngay lần đầu','cả tháng'],['20 mẫu cá nhân hóa','ngày 24'],['Người trong nghề xem lại mẫu của mỗi ngách nghề và động vật','ngày 20']]],
+['O3 · Ba kênh tìm ra mẫu thắng',[['Meta: từ 72 quảng cáo đã test','ngày 16'],['Pinterest: 300 pin, catalog đồng bộ, 1 chiến dịch','ngày 30'],['Google: 100% sản phẩm được duyệt, Shopping + Search','ngày 14'],['40 đơn đầu tiên từ quảng cáo (ước tính, rà lại sau tuần đầu)','ngày 30'],['3 mẫu thắng ở ít nhất 2 ngách','ngày 30'],['Mọi quyết định dừng, giữ, tăng có bản ghi','cả tháng']]],
+['O4 · Team bot vận hành ổn định',[['Nhập 10 bot, bật skill, kết nối app, bật 13 routine','ngày 3'],['Từ 90% lượt routine chạy xong đúng lịch','cả tháng'],['Bạn duyệt không quá 30 phút mỗi ngày','từ tuần 2'],['Mỗi tuần một bản ghi bài học','cả tháng']]]];
+$('#okrs').innerHTML=O.map(o=>`<div class="card"><div class="tx"><h3>${o[0]}</h3>${o[1].map(k=>`<div class="kr"><span>${k[0]}</span><span>${k[1]}</span></div>`).join('')}</div></div>`).join('');
+const lb=$('#lb');
+document.addEventListener('click',e=>{const t=e.target;if(t.tagName==='IMG'&&!lb.contains(t)){lb.querySelector('img').src=t.src;lb.querySelector('p').textContent=t.dataset.c||t.alt;lb.classList.add('on')}else if(lb.contains(t)||t===lb)lb.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body>
+</html>

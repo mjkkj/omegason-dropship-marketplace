@@ -52,7 +52,7 @@ Lập `manifest.tsv` (`name<TAB>url`): ~12 ảnh hero, 1–3 ảnh mỗi loại 
 4. `mcp__claude-artifacts__publish_files` với danh sách từ `files.json` (title "<Store> teardown", icon "report").
 
 ### 6. Trả lời user
-Một câu nói trang là gì + link, tóm tắt 5–8 phát hiện chính (ưu tiên sản phẩm đang lên và cách chạy ads), rồi các lưu ý: không có doanh thu/traffic thật (trừ khi có nguồn), rank là của WinningHunter, playbook là đề xuất chưa kiểm chứng, host mạng đã thêm.
+Một câu nói trang là gì + link, tóm tắt 5–8 phát hiện chính (ưu tiên sản phẩm đang lên và cách chạy ads), rồi các lưu ý: không có doanh thu/traffic thật (trừ khi có nguồn), rank là của WinningHunter, playbook là đề xuất chưa kiểm chứng, host mạng đã thêm. Giữ `<ws>/raw`: bước tiếp theo là skill `competitor-store-plan` (teardown → kế hoạch dựng store cạnh tranh) dùng lại các file `best_*.json` và `collections.json`.
 
 ## Lưu ý
 - Chỉ dùng dữ liệu công khai storefront và công cụ có quyền; không đăng nhập, không vượt rào.

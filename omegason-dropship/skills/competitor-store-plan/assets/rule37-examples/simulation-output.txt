@@ -1,0 +1,8 @@
+2) 6 ngách chạy song song, 20 ngày, 3.000 USD, giá trị đơn 85 USD, biên gộp 70%, CPA thật trung vị 100 USD:
+   Chia đều, không quy tắc     : chi  3000 | doanh thu  2895 | lãi gộp sau quảng cáo   -974 | ngách tốt bị dừng oan   0% | ngách lỗ còn chạy cuối vòng 100% | tiền vào ngách lỗ  63%
+   Pha Nhìn  10% rồi áp quy tắc: chi  1703 | doanh thu  2049 | lãi gộp sau quảng cáo   -269 | ngách tốt bị dừng oan  23% | ngách lỗ còn chạy cuối vòng   7% | tiền vào ngách lỗ  45%
+   Pha Nhìn  20% rồi áp quy tắc: chi  1920 | doanh thu  2289 | lãi gộp sau quảng cáo   -317 | ngách tốt bị dừng oan  16% | ngách lỗ còn chạy cuối vòng   8% | tiền vào ngách lỗ  45%
+   Pha Nhìn  37% rồi áp quy tắc: chi  2256 | doanh thu  2505 | lãi gộp sau quảng cáo   -502 | ngách tốt bị dừng oan  13% | ngách lỗ còn chạy cuối vòng  10% | tiền vào ngách lỗ  51%
+   Pha Nhìn  50% rồi áp quy tắc: chi  2313 | doanh thu  2498 | lãi gộp sau quảng cáo   -564 | ngách tốt bị dừng oan  13% | ngách lỗ còn chạy cuối vòng  11% | tiền vào ngách lỗ  53%
+   Pha Nhìn  70% rồi áp quy tắc: chi  2539 | doanh thu  2593 | lãi gộp sau quảng cáo   -724 | ngách tốt bị dừng oan  10% | ngách lỗ còn chạy cuối vòng  12% | tiền vào ngách lỗ  58%
+   (Ngách tốt = ROAS thật từ ngưỡng tăng trở lên, khoảng 1 trong 10 ngách theo giả định này. Ngách lỗ = ROAS thật dưới 1.)
