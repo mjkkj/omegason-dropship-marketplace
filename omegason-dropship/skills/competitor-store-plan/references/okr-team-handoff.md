@@ -53,7 +53,7 @@ Mục: hero (tên dự án, một câu chiến lược, 4 con số: số ngách,
 họ ở đâu (bảng có bằng chứng) · template gốc (ảnh mẫu nếu có) · ngách và mẫu đã làm · dây chuyền làm một mẫu và chi
 phí · team bot · xưởng và lãi lỗ · kênh bán, quy tắc 37%, test theo lô, bảng mô phỏng (ghi giả định) · OKR · việc cần
 chủ store quyết. Ví dụ bố cục: `assets/example-plan-report.html` (trang đã làm cho store quilt; ảnh không kèm theo).
-Kiểm bằng `store-teardown/scripts/check_page.js` (0 lỗi, 0 ảnh vỡ, không tràn ở 400 px, sáng và tối) rồi publish.
+Kiểm bằng `node scripts/check_page.js <site>/index.html <shots>` (0 lỗi, 0 ảnh vỡ, không tràn ở 400 px, sáng và tối) rồi publish.
 
 ## 6. Bàn giao cho team bot (`HANDOFF.md`)
 Mục: bộ file gồm các gói nào và giải nén thế nào; cài đặt (nhập team, thư viện Python, khóa API đặt bằng biến môi

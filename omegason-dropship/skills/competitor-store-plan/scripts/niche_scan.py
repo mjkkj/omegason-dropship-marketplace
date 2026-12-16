@@ -4,7 +4,7 @@
 Dùng:  python3 -I niche_scan.py <raw_dir> [--best best_<handle>.json] [--top 40] [--min-hits 2]
                                 [--alias handle=regex ...] [--exclude regex] [--strip regex] [--out niches.md]
 
-<raw_dir> là thư mục `raw` mà store-teardown/scripts/shopify_pull.py đã kéo (cần collections.json và
+<raw_dir> là thư mục `raw` mà scripts/shopify_pull.py (bản chép từ store-teardown) đã kéo (cần collections.json và
 ít nhất một best_*.json). Mỗi collection được coi là một ngách ứng viên; một sản phẩm bán chạy "thuộc" ngách
 khi tên hoặc tag của nó khớp tên collection (từ số ít/số nhiều đều khớp). Đây là phép khớp theo chữ, nên:
   - collection có tên chung chung (loại sản phẩm, "gifts", "christmas") sẽ khớp quá nhiều: những collection khớp

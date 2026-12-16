@@ -8,12 +8,12 @@ sau trích từ file này chứ không đọc lại trang teardown.
 | Đầu vào user đưa | Cách đọc |
 |---|---|
 | Link artifact teardown (claude.ai/…/artifact/…) | `read_artifact` (trang lớn thì đọc theo `offset`/`limit`). Lấy số trong hero, các bảng, chú thích ảnh, mục Nguồn |
-| Thư mục `<ws>/raw` của store-teardown | `python3 -I store-teardown/scripts/catalog_stats.py <raw>`; file `best_*.json`, `collections.json` dùng lại cho bước 2 |
+| Thư mục `<ws>/raw` của store-teardown | `python3 -I scripts/catalog_stats.py <raw>`; file `best_*.json`, `collections.json` dùng lại cho bước 2 |
 | Chỉ có domain | Chạy skill `store-teardown` trước |
-| Teardown cũ hơn 2 tuần | Kéo lại `best_*.json` và `collections.json` bằng `store-teardown/scripts/shopify_pull.py`; hạng bán chạy đổi nhanh |
+| Teardown cũ hơn 2 tuần | Kéo lại `best_*.json` và `collections.json` bằng `scripts/shopify_pull.py`; hạng bán chạy đổi nhanh |
 
 Cần `best_*.json` cho bước chọn ngách. Nếu chỉ có artifact mà không có thư mục raw: chạy
-`python3 -I store-teardown/scripts/shopify_pull.py <domain> <ws>/raw --pages 1` (vài phút, chỉ đọc JSON công khai).
+`python3 -I scripts/shopify_pull.py <domain> <ws>/raw --pages 1` (vài phút, chỉ đọc JSON công khai).
 
 ## Khung TEARDOWN-FACTS.md
 

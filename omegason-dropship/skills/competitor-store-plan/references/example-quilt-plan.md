@@ -1,6 +1,6 @@
 # Ví dụ đã làm: Little Quilt House → store quilt cạnh tranh (14–15/12/2026)
 
-Dùng làm thước đo độ sâu, không phải khuôn nội dung. Teardown gốc: `store-teardown/references/example-littlequilthouse.md`.
+Dùng làm thước đo độ sâu, không phải khuôn nội dung. Teardown gốc nằm trong skill store-teardown (`references/example-littlequilthouse.md`), nếu đã cài.
 
 ## 1. Chiến lược
 - **Đối thủ thắng nhờ:** in theo đơn nên không tồn kho; AI sinh thiết kế theo khoảng 11 bố cục lặp lại; rải hàng

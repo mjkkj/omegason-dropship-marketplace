@@ -4,7 +4,7 @@
 Dùng:  python3 -I niche_pack.py <domain> <collection_handle> <best.json> <out_dir> [--name <tên ngách>] [--pages 2]
                                 [--match <regex>]
 
-  <best.json>  file best_*.json do store-teardown/scripts/shopify_pull.py kéo (thứ tự trong file = hạng).
+  <best.json>  file best_*.json do scripts/shopify_pull.py (bản chép từ store-teardown) kéo (thứ tự trong file = hạng).
   Ghi ra:
     <out_dir>/<name>.md         gói dữ liệu đưa cho agent viết hồ sơ ngách (xem references/niche-dossier-schema.md)
     <out_dir>/raw/<name>.json   sản phẩm thô của collection (để kiểm lại)

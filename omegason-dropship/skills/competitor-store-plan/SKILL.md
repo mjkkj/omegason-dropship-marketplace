@@ -25,7 +25,9 @@ chạy, utm, ad id, review). Mỗi con số không có nguồn phải ghi "giả
 **cách làm và ngách**, không copy thiết kế, ảnh, câu chữ, tên thương hiệu của đối thủ.
 
 ## Cần có
-- Teardown của đối thủ. Không có thì chạy skill `store-teardown` trước.
+- Teardown của đối thủ. Không có thì chạy skill `store-teardown` trước. Chưa cài skill đó thì tối thiểu kéo catalog bằng
+  `scripts/shopify_pull.py` (bản chép từ store-teardown) rồi `scripts/catalog_stats.py`, và nói rõ thiếu phần quảng cáo.
+  Mọi script nằm trong skill này; chạy bằng đường dẫn tuyệt đối tới thư mục `scripts/` của skill.
 - Mạng tới domain đối thủ (để kéo gói dữ liệu ngách). Proxy chặn: `get_environment`, nói một câu lý do, `update_environment` thêm đúng host.
 - Web search để nghiên cứu ngách và xưởng in.
 - Agent tool cho nghiên cứu song song. **Subagent dùng `model: "opus"`.**
@@ -37,7 +39,7 @@ chạy, utm, ad id, review). Mỗi con số không có nguồn phải ghi "giả
 Thư mục làm việc: `<plan>` = `<scratchpad>/<tên-store>-plan/`. Các bước 3, 4, 5 chạy song song được.
 
 ### 0. Nhận đầu vào và hỏi tối thiểu
-Đọc teardown: link artifact → `read_artifact`; thư mục raw → `store-teardown/scripts/catalog_stats.py`. Viết
+Đọc teardown: link artifact → `read_artifact`; thư mục raw → `scripts/catalog_stats.py`. Viết
 `01-competitor-data/TEARDOWN-FACTS.md` theo `references/intake.md`.
 Không chặn việc để hỏi. Thiếu quyết định thì dùng mặc định rồi ghi vào bảng "chờ chủ store". Mặc định: thị trường
 Mỹ, 6 ngách, ngân sách quảng cáo tháng đầu theo `default_test_budget_usd` × số ngách, giá bán cao hơn đối thủ một
@@ -86,9 +88,9 @@ trò, việc, khi nào phải xin duyệt); bảng rủi ro; bảng việc A–I
 ### 8. Kiểm, dựng trang, bàn giao
 1. `python3 -I scripts/plan_check.py <plan>` → 0 đường dẫn hỏng; dòng "giả định / chưa kiểm" đưa vào mục chờ duyệt.
 2. Đối chiếu số: con số ở mục 1 kế hoạch tổng = số trong gói dữ liệu = số trên trang.
-3. Trang báo cáo: đọc `guide` (topic `pages`, `design`) trước lần publish đầu; tái dùng component của
-   `store-teardown/assets/example-report.html` với các mục ở `references/okr-team-handoff.md` mục 5; kiểm bằng
-   `store-teardown/scripts/check_page.js`; publish riêng tư.
+3. Trang báo cáo: đọc `guide` (topic `pages`, `design`) trước lần publish đầu; tái dùng bố cục của
+   `assets/example-plan-report.html` với các mục ở `references/okr-team-handoff.md` mục 5; kiểm bằng
+   `node scripts/check_page.js <site>/index.html <shots>`; publish riêng tư.
 4. Nếu user dùng team bot (MausBot hoặc khác): viết `HANDOFF.md` và đóng gói theo `references/okr-team-handoff.md` mục 6.
 
 ### 9. Trả lời user
