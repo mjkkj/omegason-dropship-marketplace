@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Quilt House teardown</title>
+<meta name="claude:search" content="Báo cáo phân tích chi tiết store Shopify Little Quilt House: mô hình chăn quilt in theo yêu cầu, các dòng sản phẩm, layout thiết kế, ngách, sản phẩm đang lên và cách họ chạy quảng cáo Meta. Có thư viện ảnh sản phẩm và ảnh quảng cáo thật, timeline chiến dịch, video quảng cáo và playbook sao chép mô hình. Dạng báo cáo nghiên cứu đối thủ, teardown thương mại điện tử.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1a1d22,#eceef1);--mut:light-dark(#5b616b,#a3a9b3);
+--lin:light-dark(#f4ede2,#1c1a17);--line:light-dark(#e4dccf,#2e2b27);
+--red:light-dark(#7d1a2a,#5c1420);--redi:#fff;--acc:light-dark(#2d4a8a,#8fb0ff);--hot:light-dark(#c8202f,#ff6b78);
+--card:light-dark(#ffffff,#1a1d21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:clamp(19px,2vw,23px);font-weight:700}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--acc)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lin{background:var(--lin)}
+.red{background:var(--red);color:var(--redi)}
+.red a{color:#ffd9de}
+.mut{color:var(--mut)}
+.red .mut{color:#f1cdd2}
+.red code{background:rgba(255,255,255,.16);color:#fff}
+.small{font-size:14px}
+.lead{font-size:clamp(17px,1.6vw,19px)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.quilt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;background:#f6efe3;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.quilt img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:2px;cursor:zoom-in}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 24px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.25)}
+.fig b{display:block;font:800 clamp(28px,3.2vw,38px)/1 Outfit,sans-serif}
+.fig span{font-size:14px;line-height:1.35;display:block;margin-top:6px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+nav a:hover,nav a:focus-visible{background:var(--lin);outline:none}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.step b{display:block;font:700 17px/1.25 Outfit,sans-serif;margin-bottom:6px}
+.step .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:14px;margin-bottom:10px}
+/* grids */
+.g{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.g4{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.g6{grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card .im{background:#efe7da;aspect-ratio:4/5;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .3s}
+.card .im img:hover{transform:scale(1.03)}
+.card .tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .tx b{font:700 16px/1.3 Outfit,sans-serif}
+.card .tx .meta{font-size:13px;color:var(--mut);line-height:1.4}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--lin);color:var(--ink);margin:2px 4px 2px 0}
+.tag.hot{background:var(--hot);color:#fff}
+.tag.blue{background:var(--acc);color:light-dark(#fff,#0b1020)}
+.copy{font-size:14px;line-height:1.45;border-left:3px solid var(--hot);padding-left:10px;margin-top:6px;color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#efe7da}
+.duo img{aspect-ratio:4/5;object-fit:cover;width:100%;cursor:zoom-in}
+/* family */
+.fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fam .pics{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#efe7da}
+.fam .pics img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;cursor:zoom-in}
+.fam .pics.one{grid-template-columns:1fr}
+.fam .tx{padding:16px 18px}
+.fam .tx p{font-size:15px;margin-bottom:.6em}
+.share{font:800 30px/1 Outfit,sans-serif;color:var(--hot)}
+@media(max-width:640px){.fam{grid-template-columns:1fr}}
+/* bars */
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(120px,32%) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar .tr{background:var(--lin);border-radius:4px;height:22px;overflow:hidden}
+.red .bar .tr{background:rgba(255,255,255,.14)}
+.bar .fl{height:100%;background:var(--acc);border-radius:4px}
+.bar .fl.r{background:var(--hot)}
+.bar .v{font-variant-numeric:tabular-nums;font-weight:600;min-width:52px;text-align:right}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:14px;color:var(--mut)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.thumb{width:52px;height:64px;object-fit:cover;border-radius:4px;cursor:zoom-in}
+/* timeline */
+.tl{display:grid;gap:0;margin-top:16px;border-left:3px solid var(--hot);padding-left:20px}
+.ev{position:relative;padding:0 0 18px}
+.ev::before{content:"";position:absolute;left:-28px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--hot)}
+.ev time{font-weight:700;font-family:Outfit,sans-serif;font-size:16px}
+.ev p{margin:2px 0 0;font-size:15px}
+.ev code{font-size:13px;background:var(--lin);padding:1px 6px;border-radius:4px}
+/* gens */
+.gen{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,140px);gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.gen:last-child{border:0}
+.gen .when{font:700 15px/1.3 Outfit,sans-serif}
+.gen .when span{display:block;font:500 13px Inter,sans-serif;color:var(--mut);margin-top:4px}
+.gen blockquote{margin:6px 0 0;padding:10px 12px;background:var(--lin);border-radius:8px;font-size:14.5px;line-height:1.5}
+.gen img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%;cursor:zoom-in}
+@media(max-width:640px){.gen{grid-template-columns:1fr}.gen img{max-width:160px}}
+/* video */
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.vids video{width:100%;border-radius:10px;background:#000;aspect-ratio:4/5;object-fit:contain}
+/* callout */
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--hot);border-radius:8px;padding:14px 16px;font-size:15px;margin:16px 0}
+.red .note{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);border-left-color:#ffd9de;color:#fff}
+pre{background:#14171b;color:#e7eaee;padding:16px;border-radius:10px;overflow-x:auto;font-size:13.5px;line-height:1.55;white-space:pre-wrap}
+.cbtn{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.cbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ol.play{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+ol.play>li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px 64px;position:relative}
+ol.play>li::before{content:counter(s);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 16px Outfit,sans-serif}
+ol.play h3{margin-bottom:.35em}
+ol.play p,ol.play li li{font-size:15px}
+ol.play ul{margin:.3em 0 .6em;padding-left:1.1em}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.tier{border-radius:12px;padding:18px;background:var(--card);border:1px solid var(--line)}
+.tier h3{display:flex;gap:8px;align-items:center}
+.tier ul{padding-left:1.1em;margin:.4em 0 0;font-size:15px}
+.tier li{margin-bottom:6px}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(10,10,12,.88);display:none;align-items:center;justify-content:center;z-index:20;padding:20px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-height:88vh;max-width:min(92vw,900px);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#lb p{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:14px;margin:0 auto}
+footer{font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,38%) minmax(0,1fr) auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band red">
+ <div class="in hero">
+  <div>
+   <p class="small mut" style="margin-bottom:10px">Phân tích đối thủ · littlequilthouse.com · dữ liệu đến 14/12/2026</p>
+   <h1>Little Quilt House: 111.000 sản phẩm chăn quilt in AI, hơn 50.000 quảng cáo Meta</h1>
+   <p class="lead">Đây là cỗ máy POD (in theo yêu cầu) chạy bằng dữ liệu. Họ sinh thiết kế giả patchwork bằng AI theo chủ đề, mỗi sản phẩm chạy một quảng cáo trên gần 50 page, lọc ra top 240 mẫu bán chạy, rồi nhân mẫu thắng sang 10 loại sản phẩm khác và test giá A/B.</p>
+   <p class="lead" style="margin:0">Kết luận: mô hình <b>copy được</b>. Chỗ để thắng họ là địa phương hóa cho thị trường quốc tế, cá nhân hóa, và minh bạch rằng đây là chăn in.</p>
+   <div class="figs">
+    <div class="fig"><b>83.204</b><span>mẫu chăn quilt (sản phẩm chủ lực)</span></div>
+    <div class="fig"><b>750</b><span>collection theo chủ đề và ngách</span></div>
+    <div class="fig"><b>50.818</b><span>quảng cáo Meta trỏ về domain</span></div>
+    <div class="fig"><b>$69.95–79.95</b><span>giá size Throw, đang test A/B</span></div>
+   </div>
+  </div>
+  <div class="quilt" id="heroq"></div>
+ </div>
+</header>
+
+<nav aria-label="Mục lục"><div class="scroll">
+ <a href="#mo-hinh">Mô hình</a><a href="#san-pham">Sản phẩm</a><a href="#layout">Layout thiết kế</a><a href="#ngach">Ngách</a><a href="#ban-chay">Top bán chạy</a><a href="#dang-len">Đang lên</a><a href="#ads">Cách chạy ads</a><a href="#playbook">Playbook copy</a><a href="#nguon">Nguồn và rủi ro</a>
+</div></nav>
+
+<section class="band" id="mo-hinh"><div class="in">
+ <h2>Quy trình 6 bước, từ ý tưởng đến mẫu thắng</h2>
+ <p class="lead">Store Shopify (<code>betacues.myshopify.com</code>), pháp nhân đăng ký ở Sheridan, Wyoming. Store được tạo ngày 30/12/2025 nhưng bắt đầu chạy thật từ 16–20/10/2026. Đội vận hành có lẽ là chủ của các page "Charming Tribe" và "Charming Favor" (page cũ nhất tạo năm 2021): 59/240 mẫu bán chạy vẫn ghi vendor "Charming Tribe".</p>
+ <div class="flow">
+  <div class="step"><span class="n">1</span><b>Taxonomy chủ đề</b>750 collection: giống chó, 50 bang, nghề "Pride", thể thao, chim, biển, mùa lễ.</div>
+  <div class="step"><span class="n">2</span><b>Layout AI cố định</b>Khoảng 10 bố cục quilt (12 ô ảnh, sampler 7 tầng, log cabin…) áp lên từng chủ đề.</div>
+  <div class="step"><span class="n">3</span><b>Đăng hàng loạt</b>1.000 sản phẩm được tạo trong 2,5 giờ ngày 10/12. Tag <code>launch-…</code> đánh dấu từng đợt.</div>
+  <div class="step"><span class="n">4</span><b>Mỗi SKU một ad</b>Ảnh tĩnh, copy theo template, rải trên gần 50 page Facebook.</div>
+  <div class="step"><span class="n">5</span><b>Lọc top 240</b>Collection "Best-Selling Quilts", tag <code>90d-top240</code>, sau đó mở rộng ads, làm video và test giá A/B.</div>
+  <div class="step"><span class="n">6</span><b>Nhân mẫu thắng</b>"Matching pieces": đưa thiết kế thắng sang table runner, gối, sofa cover, tree skirt, áo khoác…</div>
+ </div>
+ <div class="note"><b>Doanh thu thật không xác định được.</b> Store còn quá mới nên WinningHunter và SimilarWeb chưa có số traffic (ghi 0). Mọi nhận định "đang thắng" bên dưới dựa trên hành vi của chính họ: mẫu nào được đưa vào top 240, quảng cáo nào chạy lâu và giữ thứ hạng cao.</div>
+</div></section>
+
+<section class="band lin" id="san-pham"><div class="in">
+ <h2>11 loại sản phẩm, một thiết kế dùng cho tất cả</h2>
+ <p class="lead">Chăn quilt chiếm 75% catalog. Từ 12/11 họ mở collection cho 10 loại sản phẩm khác, và từ 1/12 bắt đầu tung "matching pieces": thiết kế đã thắng ở chăn được in lại lên runner, gối, sofa cover. Không tốn thêm chi phí thiết kế, cùng một mẫu đã thắng có thể bán thêm 2–3 món cho cùng một khách.</p>
+ <div class="g g4" id="types"></div>
+ <h3 style="margin-top:36px">Số sản phẩm theo loại</h3>
+ <div class="bars" id="typebars"></div>
+ <h3 style="margin-top:36px">Một thiết kế, nhiều sản phẩm</h3>
+ <p>Mã SKU giữ nguyên phần thân và đổi hậu tố: <code>TD035208-QB</code> là chăn, <code>-TR</code> là table runner, <code>-PC</code> là bộ vỏ gối, <code>-SC</code> là sofa cover, <code>-QJ</code> là áo khoác, <code>-VC</code> là thảm vinyl. Toàn bộ 1.000 sản phẩm mới nhất (10/12) đều mang tag <code>launch-20261210-matching-pieces-2-wave-4</code>: 501 bộ vỏ gối và 499 table runner.</p>
+ <div class="g g4" id="match"></div>
+ <h3 style="margin-top:36px">Giá, size và các yếu tố tăng AOV</h3>
+ <div class="g g2">
+  <div>
+   <div class="scroll"><table class="stack"><thead><tr><th>Size chăn</th><th>Giá A</th><th>Giá B</th><th>Giá gạch (B)</th></tr></thead><tbody id="sizes"></tbody></table></div>
+   <p class="small mut" style="margin-top:8px">Bậc giá lấy từ sản phẩm #1 (Dachshund Sampler, nhóm B). Nhóm A thấp hơn $10 ở mọi size.</p>
+  </div>
+  <div>
+   <div class="note" style="margin-top:0"><b>Test giá A/B đang chạy trên top 240:</b> 118 mẫu gắn <code>price-test-a</code> bán từ $69.95, 107 mẫu gắn <code>price-test-b</code> bán từ $79.95. Nhóm B không bị tụt hạng: chiếm 5/10 mẫu đầu bảng và 11/24 mẫu đầu, gần đúng tỷ lệ của nó. Đến thời điểm này khách chưa nhạy với mức chênh $10.</div>
+   <div class="note"><b>Add-on ở giỏ hàng</b> (tag <code>cart-hidden</code>, tự thêm vào giỏ): Shipping Protection $4.95, bao bì phân hủy sinh học $3.95, túi cotton đựng chăn $14.95 (gạch $21.95). Đây là 3 "bestseller" đầu bảng của store vì gần như đơn nào cũng có.</div>
+   <div class="note"><b>Trang sản phẩm:</b> mẫu bán chạy có 6–8 ảnh (ảnh thiết kế phẳng, chăn trên giường khung sắt, chăn gấp trên bàn gỗ, cận chi tiết). Mẫu mới chỉ có 2–3 ảnh, họ chỉ đầu tư thêm ảnh khi mẫu đã chứng minh bán được. Công cụ: Klaviyo, AdRoll retargeting, Meta, Google Shopping.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="layout"><div class="in">
+ <h2>Khoảng 10 layout lặp lại là bí mật của catalog</h2>
+ <p class="lead">Họ không thiết kế từng sản phẩm. Họ dựng sẵn khoảng 10 bố cục (đều là ảnh AI giả vải may, viền "scrappy" nhiều màu, nền kem) rồi thay chủ đề vào. Tỷ trọng tính trên 240 mẫu bán chạy nhất. Bấm ảnh để phóng to.</p>
+ <div class="g g2" id="fams"></div>
+</div></section>
+
+<section class="band lin" id="ngach"><div class="in">
+ <h2>Bốn trục ngách: chó, quê hương, nghề, sở thích</h2>
+ <p class="lead">750 collection đều là ngách "danh tính" (identity): người mua thấy mình hoặc người thân trong thiết kế. Gần như mọi mô tả đều đẩy góc <b>quà tặng</b>.</p>
+ <div class="g g2">
+  <div>
+   <h3>Tỷ trọng trong top 240 bán chạy</h3>
+   <div class="bars" id="axisbars"></div>
+   <p class="small mut" style="margin-top:8px">Phân loại theo từ khóa trên tên và tag. Riêng số mẫu "chó" là con số tối thiểu: một số giống chó không có trong danh sách từ khóa.</p>
+  </div>
+  <div>
+   <h3>Collection lớn nhất (số sản phẩm)</h3>
+   <div class="bars" id="collbars"></div>
+  </div>
+ </div>
+ <h3 style="margin-top:36px">Bản đồ ngách đầy đủ</h3>
+ <div class="tiers" id="nichemap"></div>
+</div></section>
+
+<section class="band" id="ban-chay"><div class="in">
+ <h2>Top 24 mẫu bán chạy: chó và bang chiếm đa số</h2>
+ <p class="lead">Lấy theo thứ tự collection "Best-Selling Quilts" của store (240 mẫu bán chạy nhất trong 90 ngày). Nhãn A/B là nhóm test giá.</p>
+ <div class="g g6" id="best"></div>
+</div></section>
+
+<section class="band lin" id="dang-len"><div class="in">
+ <h2>Đang lên: Sea Turtles, hoa bang + cardinal, sampler 7 tầng</h2>
+ <p class="lead">Thứ hạng là rank của ad trong page do WinningHunter tính (#1 là ad mạnh nhất page). Ad chạy liên tục nhiều tuần mà vẫn giữ rank đầu thường là ad có lãi, vì đội này tắt ad lỗ rất nhanh.</p>
+
+ <h3 style="margin-top:28px">A. Thắng ổn định: chạy 4–8 tuần, rank #1–5</h3>
+ <div class="g g4" id="winners"></div>
+
+ <h3 style="margin-top:40px">B. Mới nổi: tung 26/11–5/12, đã lên #1 page sau 1–2 tuần</h3>
+ <div class="g g4" id="rising"></div>
+
+ <h3 style="margin-top:40px">C. Đợt mới nhất (11–12/12): format "ô ảnh dọc + tiêu đề + câu nói"</h3>
+ <p>Chưa có tín hiệu thắng; đây là thứ họ <b>đang test</b>. Hai điểm mới: (1) thiết kế có chữ to (tên chủ đề và câu slogan ngắn như "Owl always love you", "Steady wheels bring us home"); (2) chủ đề nghề và sở thích rất hẹp (speech therapist, rowing, logistician, trucking). Phần lớn đang test ở NZ, IE, GB, CH.</p>
+ <div class="g g6" id="wave"></div>
+
+ <h3 style="margin-top:40px">Xu hướng rút ra</h3>
+ <div class="tiers">
+  <div class="tier"><h3>Quê hương là mỏ vàng mùa lễ</h3><ul><li>Bang chiếm 23% top 240, và có nhiều ad chạy lâu nhất (từ 20/10).</li><li>Công thức thắng: <b>hoa bang + chim cardinal</b> dạng sampler (NC, KY, VA, WV, IN).</li><li>Đang mở rộng: Heritage Sampler 7 tầng, Typography Bars (chữ tên bang to).</li></ul></div>
+  <div class="tier"><h3>Chó theo giống là nền tảng</h3><ul><li>Ít nhất 25% top 240. Layout "Portraits in Cloth" 12 ô ảnh thắng đều ở mọi giống.</li><li>Boston Terrier, Dachshund, Yorkie, German Shepherd, Golden, Basset dẫn đầu.</li><li>Biến thể có câu đùa ("Short Legs, Long-Term Management Position") có thêm tính cách.</li></ul></div>
+  <div class="tier"><h3>Nghề, sở thích và hài hước đang lên</h3><ul><li>Electrical Lineworker là #2 toàn store. Firefighter, pharmacist, hairdresser, postal carrier đều có trong top 240.</li><li>Bigfoot, Doll Collecting, Ballet lên #1 page trong vòng 2 tuần.</li><li>Copy chuyển dần từ mô tả sản phẩm sang kể chuyện về người nhận.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band red" id="ads"><div class="in">
+ <h2>Cách họ chạy ads: hệ thống page, mỗi SKU một ad, chuyển giai đoạn theo dữ liệu</h2>
+ <p class="lead">Tổng cộng 50.818 ad Meta trỏ về domain, 16.063 ad còn chạy trong 3 ngày gần nhất. Ad mặc định là <b>ảnh tĩnh của chính thiết kế</b>, kèm copy điền tên chủ đề vào template. Mục tiêu là để thuật toán Meta tự tìm người mua cho từng mẫu.</p>
+
+ <div class="g g2" style="margin-top:24px">
+  <div>
+   <h3>Hệ thống page (25 page WinningHunter gắn với domain)</h3>
+   <div class="bars" id="pagebars"></div>
+   <p class="small mut" style="margin-top:8px">Ngoài 25 page này, quảng cáo còn chạy từ ít nhất 22 page khác: khoảng 14 page "Charming Favor …" (Picturesque, Elated, Cheerfulness, Gorgeous Shop…), 3 page "Charming Tribe …", Marvelous Shop, Adorable Home Decor, Charming Glamorous Store, Charming Excellent Store, Charming Custom Comfortable Gift.</p>
+  </div>
+  <div>
+   <h3>Đọc cấu trúc qua UTM và tag</h3>
+   <div class="tl" id="tl"></div>
+  </div>
+ </div>
+
+ <h3 style="margin-top:40px">4 kiểu creative</h3>
+ <div class="g g4" id="formats"></div>
+
+ <h3 style="margin-top:40px">Video chỉ dành cho mẫu đã thắng (chiến dịch <code>bestseller-video-20261123</code>)</h3>
+ <div class="vids">
+  <figure style="margin:0"><video src="vid/cattle.mp4" controls muted playsinline preload="metadata" poster="img/top_9.jpg"></video><figcaption class="small mut" style="margin-top:6px">Cattle "A Little Country Calm For The Soul", video khoảng 14 giây, chạy CA/AU từ 28/11</figcaption></figure>
+  <figure style="margin:0"><video src="vid/nativity.mp4" controls muted playsinline preload="metadata" poster="img/ad_v1.jpg"></video><figcaption class="small mut" style="margin-top:6px">Log Cabin Bethlehem Nativity, video mùa Giáng sinh, tung 12/12</figcaption></figure>
+  <div class="note" style="margin:0;align-self:start"><b>Quy luật:</b> video và DCO (định dạng động) chỉ xuất hiện ở sản phẩm đã có tín hiệu bán, cụ thể là Cattle, Nativity và các mẫu trong top 240. Video đơn giản: lia máy qua chăn trên giường hoặc trên ghế, chữ tiêu đề trên nền kem. Không có UGC và không có người nói.</div>
+ </div>
+</div></section>
+
+<section class="band" id="copy"><div class="in">
+ <h2>5 thế hệ ad copy trong 8 tuần</h2>
+ <p class="lead">Copy thay đổi theo từng giai đoạn, từ link trần kèm giá sale sang kể chuyện về người nhận. Thế hệ 3 là template chạy nhiều nhất hiện nay.</p>
+ <div id="gens"></div>
+</div></section>
+
+<section class="band lin" id="playbook"><div class="in">
+ <h2>Playbook copy mô hình cho Omegason</h2>
+ <p class="lead">Bản đề xuất dựa trên những gì họ đang làm, kèm 3 điểm cải tiến để vượt họ. Các con số ngưỡng là gợi ý khởi điểm, cần chỉnh theo biên lợi nhuận và giá vốn của nhà cung cấp mình chọn.</p>
+ <ol class="play">
+  <li><h3>Chọn sản phẩm lõi: chăn quilt in 3D (POD)</h3><p>Polyester mặt ngoài, ruột bông, 5 size Throw → Extra Large. Định giá theo họ: $69.95–79.95 cho Throw, bậc +$10 mỗi size, có giá gạch. Chọn nhà cung cấp POD có ít nhất 5 size, in được runner, vỏ gối, sofa cover từ cùng file thiết kế để làm "matching pieces" sau này.</p></li>
+  <li><h3>Dựng taxonomy trước khi thiết kế</h3><p>Copy 4 trục đã chứng minh, ưu tiên theo dữ liệu top 240:</p><ul><li><b>Chó:</b> 30 giống phổ biến nhất ở Mỹ (bắt đầu với Boston, Dachshund, Yorkie, GSD, Golden, Lab, Basset, Corgi, Frenchie, Beagle).</li><li><b>Bang:</b> đủ 50 bang × 3 layout (hoa bang + cardinal, heritage album, typography).</li><li><b>Nghề:</b> lineworker, firefighter, nurse, pharmacist, hairdresser, trucker, teacher, veteran theo quân chủng.</li><li><b>Sở thích:</b> golf, fishing, hunting, ballet, hockey, volleyball, camping, quilting, gardening.</li></ul></li>
+  <li><h3>Viết 8–10 prompt layout, mỗi prompt là một "khuôn"</h3><p>Mỗi layout cố định bố cục, viền, nền và mật độ ô. Chỉ thay biến <code>{chủ đề}</code>, <code>{chi tiết}</code>, <code>{câu nói}</code>. Ví dụ khuôn "Portraits in Cloth":</p>
+   <div style="display:flex;justify-content:flex-end;margin-bottom:6px"><button class="cbtn" id="cp" type="button">Copy prompt</button></div>
+   <pre id="prompt">Flat top-down photo of a traditional American quilt, portrait orientation 4:5.
+Layout: 12 picture blocks in a 3x4 grid on cream fabric, each block shows {chủ đề} in a different everyday scene ({chi tiết 1}, {chi tiết 2}, {chi tiết 3}...), rendered as fabric applique with visible stitching and quilting lines.
+Between blocks: thin cream sashing. Outer border: scrappy multicolor squares (red, navy, mustard, green).
+Style: hand-quilted heirloom, warm natural light, high detail fabric texture, no text, no logos.</pre>
+   <p class="small mut">Biến thể khác: sampler 7 tầng (chèn hoa bang, chim bang, địa danh), folk art 19 ô kèm câu đùa, log cabin với một tấm tranh trung tâm, ô ảnh dọc với tiêu đề và câu slogan.</p></li>
+  <li><h3>Tự động hóa listing</h3><ul><li><b>Tiêu đề:</b> <code>{Chủ đề} - {Tên concept} {SKU} Quilt Blanket</code>, ví dụ "Labrador Retriever - My Heart Says Fetch".</li><li><b>Mô tả 4 đoạn:</b> câu mở cảm xúc ("A gift lands best when it names something the other person loves.") → mô tả các ô trong thiết kế → gợi ý chỗ dùng và người nhận → danh sách size.</li><li><b>Ảnh:</b> bắt đầu với 3 ảnh (thiết kế phẳng, trên giường, gấp trên bàn). Mẫu nào vào top thì bổ sung lên 6–8 ảnh.</li><li><b>Tag:</b> <code>theme-…</code>, <code>launch-YYYYMMDD-tên-đợt</code>, <code>price-test-a/b</code> để đo được theo đợt.</li></ul></li>
+  <li><h3>Test rộng: mỗi SKU một ad tĩnh</h3><ul><li>Dùng ảnh thiết kế phẳng hoặc mockup gấp trên bàn, copy theo template thế hệ 3 hoặc 4, CTA "Shop now".</li><li>Đi từng đợt 100 mẫu (như <code>lqh_100quilt_test</code>), giữ ngân sách thấp cho mỗi ad và để chạy ít nhất 7 ngày trước khi kết luận.</li><li>Chia nhiều page để tránh dồn rủi ro vào một tài khoản. Nhưng page phải thật và có nội dung, đừng tạo 20 page trong 2 tuần như họ.</li></ul></li>
+  <li><h3>Lọc mẫu thắng và scale</h3><ul><li>Cuối mỗi tuần xếp hạng theo đơn và lợi nhuận, đưa top 10% vào collection "Best-Selling" và mở chiến dịch "expansion" với 2 góc copy (quà tặng và danh tính).</li><li>Mẫu thắng: làm video lia máy và DCO, A/B giá $69.95 so với $79.95, ra thêm quốc gia (CA, AU, rồi UK, IE, NZ).</li><li>Tung matching pieces (runner, vỏ gối, tree skirt mùa lễ) và retarget người đã mua chăn.</li></ul></li>
+  <li><h3>Ba điểm để vượt họ</h3><ul><li><b>Địa phương hóa quốc tế:</b> họ test NZ, IE, GB, CH bằng thiết kế Mỹ (bang Mỹ, cardinal). Làm thiết kế theo tỉnh bang Canada, bang Úc, county Ireland, vùng UK, chim và hoa bản địa.</li><li><b>Cá nhân hóa:</b> họ chỉ có một mẫu "Your Photos" và nó đã lọt top 240. Thêm in tên, ảnh thú cưng, chăn tưởng nhớ thú cưng (pet memorial).</li><li><b>Minh bạch "printed":</b> ghi rõ là chăn in, chụp ảnh thật và video thật của sản phẩm. Như vậy giảm chargeback và review xấu, và thắng niềm tin ở nhóm khách chơi quilt thật.</li></ul></li>
+ </ol>
+
+ <h3 style="margin-top:36px">Ngách nên copy, theo mức ưu tiên</h3>
+ <div class="tiers">
+  <div class="tier"><h3><span class="tag hot">Làm ngay</span> Đã chứng minh</h3><ul><li>Hoa bang + cardinal cho 50 bang, đẩy mạnh dịp Noel và Mother's Day.</li><li>Portraits in Cloth cho 30 giống chó.</li><li>Nghề "blue-collar": lineworker, firefighter, trucker, nurse.</li><li>Sea Turtles và động vật biển dạng log cabin.</li><li>Folk art hài hước: Bigfoot, cryptid, sở thích sưu tầm.</li></ul></div>
+  <div class="tier"><h3><span class="tag blue">Test tiếp</span> Họ đang thử</h3><ul><li>Heritage Sampler 7 tầng theo bang.</li><li>Ô ảnh dọc kèm slogan cho nghề hẹp (speech therapist, logistician).</li><li>Teddy Bears làm quà cho em bé hoặc cháu.</li><li>Ballet, dance, cheer, nhóm phụ huynh mua cho con.</li><li>Sofa cover, áo khoác quilt, thảm vinyl.</li></ul></div>
+  <div class="tier"><h3><span class="tag">Khoảng trống</span> Họ chưa làm hoặc làm yếu</h3><ul><li>Thiết kế bản địa cho CA, AU, UK, IE, NZ.</li><li>Cá nhân hóa tên, ảnh, năm (pet memorial, kỷ niệm cưới).</li><li>Tổ hợp nghề × bang ("Texas Nurse", "Ohio Lineworker").</li><li>Quà nghỉ hưu, quà tốt nghiệp ngành (nursing class of 2027).</li><li>Kênh ngoài Meta: Google Shopping, TikTok, Etsy.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="nguon"><div class="in">
+ <h2>Rủi ro, giới hạn dữ liệu và nguồn</h2>
+ <div class="g g2">
+  <div>
+   <h3>Rủi ro của mô hình</h3>
+   <ul>
+    <li><b>Tài khoản Meta:</b> khoảng 20 page tạo trong 2–18/11, mỗi page hơn 300 ad. Rủi ro bị khóa dây chuyền cao.</li>
+    <li><b>Kỳ vọng sai về sản phẩm:</b> các tên như "Portraits in Cloth Patch-Block" hay "fabric applique" làm khách tưởng là quilt may thật. Mô tả chỉ ghi "printed" ở một số mẫu.</li>
+    <li><b>Bản quyền và văn hóa:</b> collection "Native American Inspired" (1.263 sản phẩm), con dấu và biểu tượng bang, Christian. Cần soát trước khi copy.</li>
+    <li><b>Vận hành:</b> catalog 111.000 SKU POD, thời gian giao hàng dài, nhiều size dễ sai đơn.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Nguồn dữ liệu</h3>
+   <ul>
+    <li>Catalog công khai của store (<code>/products.json</code>, <code>/collections.json</code>), lấy ngày 14/12/2026: 750 collection, 240 mẫu bán chạy, 1.000 sản phẩm mới nhất, mẫu của 10 loại sản phẩm.</li>
+    <li>WinningHunter: thông tin store, top ad, tìm kiếm ad Meta theo domain (mới nhất, chạy lâu nhất, đang scale), danh sách page.</li>
+    <li>Ảnh sản phẩm từ CDN Shopify của store, ảnh và video quảng cáo từ thư viện của WinningHunter.</li>
+    <li>Tìm kiếm web không ra thông tin công khai nào về store.</li>
+   </ul>
+   <p class="small mut">Không có số liệu doanh thu, traffic hay chi tiêu quảng cáo. Rank của ad là chỉ số tương đối trong từng page, không phải doanh số.</p>
+  </div>
+ </div>
+</div></section>
+
+<footer class="band red"><div class="in"><p style="margin:0">Báo cáo nghiên cứu đối thủ cho Omegason · dữ liệu đến 14/12/2026 · ảnh thuộc về chủ sở hữu, chỉ dùng để tham khảo nội bộ.</p></div></footer>
+
+<div id="lb" role="dialog" aria-label="Ảnh phóng to"><img alt=""><p></p></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I=n=>'img/'+n+'.jpg';
+const BEST=[{"r": 1, "h": "td009476-qb", "t": "Dachshund Sampler", "p": "79.95", "g": "B"}, {"r": 2, "h": "td011110-qb", "t": "Electrical Lineworker", "p": "69.95", "g": "A"}, {"r": 3, "h": "td005412-qb", "t": "Hummingbirds Portraits in Cloth Patch-Block", "p": "79.95", "g": "B"}, {"r": 4, "h": "td006346-qb", "t": "Boston Terrier Portraits in Cloth Patch-Block", "p": "69.95", "g": "A"}, {"r": 5, "h": "td251026212", "t": "Texas Bluebonnet Sampler", "p": "79.95", "g": "B"}, {"r": 6, "h": "td261026138", "t": "Maine Lighthouse and Wild Blueberry", "p": "69.95", "g": "A"}, {"r": 7, "h": "td006977-qb", "t": "West Virginia Heritage Sampler", "p": "79.95", "g": "B"}, {"r": 8, "h": "td006796-qb", "t": "Yorkshire Terrier Portraits in Cloth Patch-Block", "p": "79.95", "g": "B"}, {"r": 9, "h": "td005403-qb", "t": "Airplanes Portraits in Cloth Patch-Block", "p": "69.95", "g": "A"}, {"r": 10, "h": "td006035-qb", "t": "German Shepherd Portraits in Cloth Patch-Block", "p": "69.95", "g": "A"}, {"r": 11, "h": "td251026197", "t": "South Carolina Jessamine Garden Sampler", "p": "69.95", "g": "A"}, {"r": 12, "h": "td005322-qb", "t": "Basset Hound Portraits in Cloth Patch-Block", "p": "69.95", "g": "A"}, {"r": 13, "h": "td251026092", "t": "Maine Pine and Chickadee", "p": "69.95", "g": "A"}, {"r": 14, "h": "td251026007", "t": "Alaska Forget Me Not Wildlife", "p": "69.95", "g": "A"}, {"r": 15, "h": "td251026237", "t": "West Virginia Rhododendron and Cardinal", "p": "79.95", "g": "B"}, {"r": 16, "h": "td006200-qb", "t": "Golden Retriever Portraits in Cloth Patch-Block", "p": "69.95", "g": "A"}, {"r": 17, "h": "td005647-qb", "t": "Giraffes Portraits in Cloth Patch-Block", "p": "79.95", "g": "B"}, {"r": 18, "h": "td006489-qb", "t": "Lineworkers Portraits in Cloth Patch-Block", "p": "79.95", "g": "B"}, {"r": 19, "h": "td000225-qb", "t": "Volleyball Cabin Rhythm", "p": "79.95", "g": "B"}, {"r": 20, "h": "td008712-qb", "t": "Duck hunting Sampler", "p": "69.95", "g": "A"}, {"r": 21, "h": "td141026360", "t": "Golf Motif Patchwork", "p": "69.95", "g": "A"}, {"r": 22, "h": "td001813-qb", "t": "Welsh Corgi - Short Legs Long-Term Management Position - Patch-Block Quilt", "p": "79.95", "g": "B"}, {"r": 23, "h": "td005340-qb", "t": "Trains Portraits in Cloth Patch-Block", "p": "79.95", "g": "B"}, {"r": 24, "h": "td001823-qb", "t": "Boston Terrier - Dressed For Dinner Ready For Zoomies - Patch-Block Quilt", "p": "69.95", "g": "A"}];
+const PAGES=[["Charming Favor Amused Quilt", 587, "2021-10-05"], ["Little Lane Quilts", 412, "2026-11-02"], ["Colorful Little Quilt House", 408, "2026-11-02"], ["Little Quilt House Home", 399, "2026-11-18"], ["Little Quilt House Studio", 389, "2026-11-16"], ["Little Quilt Cabin", 381, "2026-11-18"], ["Little Quilt Porch", 373, "2026-11-04"], ["Little Quilt House Living", 367, "2026-11-18"], ["Little Cottage Quilts", 362, "2026-11-04"], ["Little Quilt House Creations", 361, "2026-11-18"], ["Little Quilt House Boutique", 357, "2026-11-17"], ["Little Quilt House Holiday Hugs", 354, "2026-11-02"], ["The Little Quilt House", 350, "2026-11-16"], ["Little Quilt Cottage", 343, "2026-11-02"], ["Little Quilt House Gathered Warmth", 343, "2026-11-02"], ["Little Quilt Loft", 336, "2026-11-02"], ["Little Home of Quilts", 325, "2026-11-02"], ["Little Quilt House Comforts", 313, "2026-11-04"], ["Little Quilt House", 301, "2026-11-04"], ["Little Quilt House Bloom & Stitch", 295, "2026-11-02"], ["Charming Favor Wondrous Quilt", 197, "2024-01-17"], ["Charming Favor Foxy Quilt", 193, "2024-01-23"], ["Charming Favor Statuesque Quilt", 181, "2024-01-23"], ["Charming Favor Well-formed Quilt", 176, "2024-01-23"], ["Charming Favor Sublime Quilt", 175, "2024-01-23"]];
+
+// hero
+const heroH=['td006346-qb','td005412-qb','td009476-qb','td251026212','td006796-qb','td005647-qb','td251026237','td005403-qb','td006124-qb','td181026720','td011110-qb','td001637-qb'];
+$('#heroq').innerHTML=heroH.map(h=>{const b=BEST.find(x=>x.h===h);return `<img src="${I('best_'+h)}" alt="${esc(b?b.t:h)}" data-c="${esc(b?b.t:h)}" loading="eager">`}).join('');
+
+// types
+const TYPES=[
+['Quilt Blanket','prod2_td006783-qb',83204,'$69.95–149.95','5 size Throw → Extra Large'],
+['Quilted Sofa Cover','type_quilted-sofa-cover_0',6047,'$79.95–139.95','1 chỗ → X-Large, có recliner. Từ 15/11'],
+['Quilted Table Runner','type_quilted-table-runner_1',5311,'$39.95–49.95','14×48" → 14×108"'],
+['Quilt Bed Set','type_quilt-bed-set_0',4615,'$99.95–139.95','Bộ chăn + vỏ gối, 3 size'],
+['Quilted Tree Skirt','type_quilted-tree-skirt_2',3366,'$49.95–79.95','36" → 72", hàng mùa Noel'],
+['Quilted Pillow Covers','type_quilted-pillow-covers_1',2920,'$39.95','20×30", bộ 2 chiếc'],
+['Quilted Pillow Case','type_quilted-pillow-case_0',2551,'$24.95–34.95','15" → 22" vuông'],
+['Quilted Jacket','type_quilted-jacket_1',1173,'$89.95','S → 3XL, gạch $145.95. Từ 14/11'],
+['Vinyl Floor Mat','type_vinyl-floor-mat_1',1173,'$69.95–289.95','6 size đặt tên theo phòng. Từ 14/11'],
+['Quilted Placemats','type_quilted-placemats_1',934,'$42.95–94.95','Bộ 4 / 6 / 8 / 12'],
+['Quilted Round Mat','type_quilted-round-mat_0',144,'$39.95–99.95','3\' → 7\'6" tròn']];
+$('#types').innerHTML=TYPES.map(t=>`<div class="card"><div class="im"><img src="${I(t[1])}" alt="${esc(t[0])}" data-c="${esc(t[0])}" loading="lazy"></div><div class="tx"><b>${esc(t[0])}</b><span class="meta">${t[2].toLocaleString('vi-VN')} sản phẩm · ${esc(t[3])}</span><span class="meta">${esc(t[4])}</span></div></div>`).join('');
+const mx=TYPES[0][2];
+const bars=(el,rows,cls='',fmt=v=>v.toLocaleString('vi-VN'))=>{const m=Math.max(...rows.map(r=>r[1]));$(el).innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r[0])}</span><div class="tr"><div class="fl ${cls}" style="width:${(r[1]/m*100).toFixed(1)}%"></div></div><span class="v">${fmt(r[1])}</span></div>`).join('')};
+bars('#typebars',TYPES.map(t=>[t[0],t[2]]));
+
+// matching
+const MATCH=[['prod_td035208-tr','French Bulldog City Window','Table runner -TR · $39.95'],['prod_td026047-pc','French Bulldog Big Ears','Bộ vỏ gối -PC · $39.95'],['prod_td017161-sc','Rabbits Wild Encounters','Sofa cover -SC · $79.95+'],['prod_td016227-qj','Sew Merry','Áo khoác -QJ · $89.95'],['prod_td001729-vc','Oyster Habitat Story','Thảm vinyl -VC · $69.95+'],['prod_td001729-qb','Oyster Habitat Story','Chăn -QB, cùng thiết kế với thảm']];
+$('#match').innerHTML=MATCH.map(m=>`<div class="card"><div class="im"><img src="${I(m[0])}" alt="${esc(m[1])}" data-c="${esc(m[1]+' · '+m[2])}" loading="lazy"></div><div class="tx"><b>${esc(m[1])}</b><span class="meta">${esc(m[2])}</span></div></div>`).join('');
+
+// sizes
+const SZ=[['Throw','$69.95','$79.95','$94.95'],['Small','$79.95','$89.95','$104.95'],['Medium','$89.95','$99.95','$114.95'],['Large','$99.95','$109.95','$134.95'],['Extra Large','$119.95','$129.95','$164.95']];
+$('#sizes').innerHTML=SZ.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td></tr>`).join('');
+
+// families
+const FAM=[
+['Portraits in Cloth Patch-Block',56,['best_td006346-qb','best_td005487-qb'],'12 ô ảnh trên nền kem, viền ô vuông nhiều màu. Mỗi ô là một cảnh khác nhau của cùng chủ đề (giống chó, nghề, con vật). Đây là layout thắng nhiều nhất: Boston Terrier, Hummingbirds, Yorkie, Firefighters…','Cả 56 mẫu Portraits in Cloth trong top 240 đều được tạo cùng ngày 5/11.'],
+['Quilt theo bang (album, medallion, hoa + chim)',54,['prod_td251026162','prod_td181026720'],'Ba biến thể: Heritage Album (lưới địa danh), Celebration in Cloth (medallion trung tâm, viền thổ cẩm), và hoa bang + chim cardinal dạng sampler. Có tên bang bằng chữ to.','Có những ad chạy lâu nhất (từ 20/10) và rank #1 ổn định.'],
+['Sampler theo chủ đề',29,['best_td009476-qb','best_td008712-qb'],'Lưới ô patchwork truyền thống (sao, log cabin, nine-patch) xen ô hình chủ đề, thường có trái tim và dấu chân. Dachshund Sampler là sản phẩm #1 toàn store.','Tạo 8/11, có giá B $79.95.'],
+['Log Cabin / Cabin Rhythm',21,['prod_td001747-qb','best_td000225-qb'],'Một tấm tranh trung tâm (rùa biển, vận động viên) bao quanh bởi các dải log cabin sáng tối và một câu nói ngắn. Sea Turtles Log Cabin giữ rank #1 từ 14/11.','Cabin Rhythm ra 30/10 cho thể thao và sở thích.'],
+['Patch-Block + câu đùa',11,['best_td001813-qb','best_td001637-qb'],'Tên sản phẩm là một câu đùa về tính cách con chó: "Corgi – Short Legs, Long-Term Management Position", "Golden – Profession: Bringing The Sunshine Indoors". Câu đùa được in luôn trên chăn.','Tạo 1/11. Có cả nhánh "Folk Story Garland" và "Pictorial".'],
+['Six Panel Patchwork',10,['prod_td022826-qb','best_td009532-qb'],'Sáu tấm lớn xen ô patchwork, dùng nhiều cho động vật như thỏ, chim cánh cụt, dê, cũng như các chủ đề Christian và Nativity.','Tạo 10/11; nay đang tung tiếp phiên bản vỏ gối và runner.'],
+['Heritage Sampler 7 tầng',0,['prod_td038464-qb','prod_td038472-qb'],'Bảy tầng ô ảnh về một bang (món ăn, nghề truyền thống, chim, hoa, cờ) kèm slogan riêng: "Our hearts follow the Chesapeake", "Silver skies, desert soul".','Tung 28/11, lên #1 page sau khoảng 1 tuần. Chưa có trong top 240 vì còn quá mới.'],
+['Folk Art Sampler 19 ô + câu đùa',0,['prod_td028461-qb','prod_td028100-qb'],'19 ô folk art quanh một sở thích hoặc văn hóa ngách (Bigfoot, sưu tầm búp bê) và một câu đùa: "Social distancing champion", "That tiny wardrobe has better hangers than mine".','Tung 26/11 (tag americana-sampler-interests). Bigfoot đã vào top 240 và đang test giá A.'],
+['Pictorial / applique cảnh lớn',0,['prod_td006258-qb','prod_td001381-qb'],'Một bức tranh lớn kiểu đắp vải (chó greyhound chạy, bò trên đồng, Nativity) kèm câu chữ thêu: "Grace in every stride", "Love is our shelter".','Cattle và Nativity là hai mẫu được làm video.'],
+['Ô ảnh dọc + tiêu đề + slogan',0,['prod_td050776-qb','prod_td051707-qb'],'Format mới nhất (tháng 12): khung có tiêu đề to ở đầu ("Owls", "Truck Driver"), slogan ở chân ("Owl always love you", "Steady wheels bring us home"), ô ảnh dày đặc.','Đang test hàng loạt từ 6–12/12 (tag all-seven, tall-crowd).']];
+$('#fams').innerHTML=FAM.map(f=>`<div class="fam"><div class="pics${f[2].length<2?' one':''}">${f[2].map(p=>`<img src="${I(p)}" alt="${esc(f[0])}" data-c="${esc(f[0])}" loading="lazy">`).join('')}</div><div class="tx"><h3>${esc(f[0])}</h3>${f[1]?`<div class="share">${f[1]}<span class="small mut" style="font:500 14px Inter"> / 240 mẫu bán chạy</span></div>`:`<span class="tag blue">Mới, đang lên</span>`}<p style="margin-top:8px">${esc(f[3])}</p><p class="small mut">${esc(f[4])}</p></div></div>`).join('');
+
+// axis + collections
+bars('#axisbars',[['Chó (theo giống)',60],['Bang / quê hương',56],['Mèo',9],['Nghề, sở thích, động vật hoang dã, mùa lễ',115]],'r',v=>Math.round(v/240*100)+'%');
+bars('#collbars',[['Floral Quilts',4850],['Christmas',4702],['Holidays',4367],['Birds',2509],['Flowers',2452],['Livestock',2128],['Dog Lovers',1578],['Cats',1472],['Insects',1465],['Traditional Patchwork',1396],['Cabin & Lodge',1393],['Coral Reef & Coastal',1388],['Native American Inspired',1263],['Cardinal Bird',1154]]);
+const NM=[
+['Chó và mèo','Khoảng 60 collection giống chó (Dachshund 491, French Bulldog 432, Golden 304, Boston 249, Lab 233, GSD 232…) và các giống mèo (Black Cat, Siamese, Maine Coon, Sphynx).'],
+['Quê hương','Đủ 50 bang (Texas 456, Hawaii 407, Maine 375, Michigan 314, North Carolina 313…), cộng với National Parks và Lighthouse.'],
+['Nghề "Pride"','25 nhóm nghề: Engineering 833, Military & Veterans 654, Teaching & Library 565, Nursing 533, Agriculture & Vet 432, Transport & Logistics 422, Culinary 390, Plumbing & HVAC 195…'],
+['Thể thao và sở thích','Khoảng 80 collection: Cycling 686, Quilting 559, Dance 490, Fishing 488, Climbing 398, Camping 380, Hunting 343, Skiing 333, Golf, Pickleball, Disc Golf, Chess…'],
+['Thiên nhiên và động vật','Birds 2.509, Flowers 2.452, Livestock 2.128, Insects 1.465, Ocean và Coastal, Turtles 807, Bees 742, Hummingbirds 558, Owls 404, Bigfoot.'],
+['Mùa lễ và tín ngưỡng','Christmas 4.702, Holidays 4.367, Cozy Holiday 4.028, Saint Patrick\'s 380, Christian 343, Halloween 192, Love 135.']];
+$('#nichemap').innerHTML=NM.map(n=>`<div class="tier"><h3>${esc(n[0])}</h3><p style="font-size:15px;margin:0">${esc(n[1])}</p></div>`).join('');
+
+// best gallery
+$('#best').innerHTML=BEST.map(b=>`<div class="card"><div class="im"><img src="${I('best_'+b.h)}" alt="${esc(b.t)}" data-c="#${b.r} ${esc(b.t)} · $${b.p}" loading="lazy"></div><div class="tx"><b style="font-size:14.5px">#${b.r} ${esc(b.t)}</b><span class="meta">từ $${esc(b.p)} ${b.g?`<span class="tag ${b.g==='B'?'hot':''}">giá ${b.g}</span>`:''}</span></div></div>`).join('');
+
+// ad cards
+const card=a=>`<div class="card"><div class="im"><img src="${I('ad_'+a[0])}" alt="${esc(a[1])}" data-c="${esc(a[1]+' · '+a[3])}" loading="lazy"></div><div class="tx"><b>${esc(a[1])}</b><span class="meta">${esc(a[2])}</span><span>${(a[4]||[]).map(t=>`<span class="tag ${t.startsWith('#1')?'hot':''}">${esc(t)}</span>`).join('')}</span>${a[5]?`<span class="copy">${esc(a[5])}</span>`:''}</div></div>`;
+const WIN=[
+['u1','Sea Turtles Log Cabin','Marvelous Shop · US, CA, AU · từ 01/11','',['#1 từ 14/11','6 tuần'],'“Take your time. You are carrying an ocean of stories.”'],
+['u2','Boston Terrier Portraits in Cloth','Charming Favor Amused Quilt · CA, AU · từ 12/11','',['#1 từ 25/11','top 240 #4'],'A thoughtful gift starts with something they love…'],
+['u3','North Carolina Dogwood & Cardinal','Adorable Home Decor · US, CA, AU · từ 26/10','',['#1 từ 06/11','7 tuần'],'A little North Carolina color for everyday comfort…'],
+['u7','Kentucky Goldenrod & Cardinal','Charming Favor Delightful Shop · US · từ 26/10','',['#1 từ 01/11','7 tuần'],'A little Kentucky color for everyday comfort…'],
+['l7','Colorado Heritage Album','Charming Favor Coollest Shop · US · từ 20/10','',['#1–2 từ 31/10','8 tuần']],
+['l5','New Mexico Celebration in Cloth','Charming Favor Comfortable Quilt · US · từ 20/10','',['#1–3 từ 19/11','top 240 #26']],
+['l4','Minnesota North Star Home','Charming Favor Cheerfulness Quilt · US · từ 20/10','',['#1–2 từ 15/11','8 tuần']],
+['l9','Illinois Violet & Cardinal','Charming Favor Comfortable Home · US · từ 26/10','',['#2–4 từ 10/11','3 creative / 1 SP']]];
+$('#winners').innerHTML=WIN.map(card).join('');
+const RIS=[
+['u4','Maryland Heritage Sampler','Charming Glamorous Store · US · 28/11','',['#1 từ 06/12','7 tầng'],'“Our hearts follow the Chesapeake.” For the Maryland lover in your life.'],
+['u14','Nevada Heritage Sampler','Charming Favor Homey Quilt · US · 28/11','',['#1 ngày 10/12'],'“Silver skies, desert soul.”'],
+['u6','Teddy Bears','Charming Excellent Store · US · 28/11','',['#1 từ 06/12'],'Maybe you still have yours, a little worn at the ears.'],
+['u5','Ballet Dancer','Charming Tribe Quilt Store · US · 09/11','',['#1 từ 24/11'],'“Let discipline become grace.”'],
+['u16','Bigfoot Folk Art Sampler','Charming Favor Delectation Quilt · US · 26/11','',['#1 từ 29/11','top 240'],'“Social distancing champion.”'],
+['u19','Doll Collecting Folk Art','Charming Favor Desirable Shop · US · 26/11','',['#1 từ 06/12'],'“That tiny wardrobe has better hangers than mine.”'],
+['u18','Dragonflies Portraits in Cloth','Charming Favor Shapely Quilt · US · 08/11','',['#1 từ 06/12']],
+['u15','Maryland Typography Bars','Charming Favor Excellent Quilt · US · 13/11','',['#1 từ 06/12','holiday'],'For someone who holds Maryland close, give a holiday gift…'],
+['u8','Puffins','Little Quilt Loft · IE · 05/12','',['#1 sau 5 ngày','push2000']],
+['u9','Labrador – My Heart Says Fetch','Little Lane Quilts · NZ · 29/11','',['#1 từ 08/12','intl']],
+['u10','Yorkshire Terrier Portraits','Gathered Warmth · NZ · 30/11','',['#1 từ 06/12','top 240 #8']],
+['u11','Greyhound Applique','Bloom & Stitch · NZ · 30/11','',['#1 từ 10/12','intl']],
+['u12','Staffordshire Bull Terrier','Little Quilt Porch · NZ · 29/11','',['#1 từ 08/12','intl']],
+['u17','German Shepherd','Little Quilt House Boutique · CH · 30/11','',['#1 từ 08/12','top 240 #10']],
+['u13','Hockey – Copper Tide Swirl','Little Home of Quilts · NZ · 02/12','',['#1 từ 10/12','intl']]];
+$('#rising').innerHTML=RIS.map(card).join('');
+const WAVE=[['n1','Photography','Let\'s Look Through the Pictures Again · NZ'],['n2','Owls','Stories After Sundown · NZ'],['n3','Great Pyrenees','The Daily Rounds of Home · IE'],['n10','Truck Driver','The Driver Behind the Delivery · NZ'],['n11','Speech & Language','Words with Care · NZ'],['n5','Rowing','Carrying the Day Together · IE'],['n6','Herons & Cranes','Crane Meadow Steps · NZ'],['n8','Norway & Sweden','Birch Lake Welcome · NZ'],['n14','Northern Cardinal','Winter Company at the Feeder · IE'],['n9','Victorian Porch','Stay for Another Porch Story · NZ'],['n4','Washington D.C.','District Garden Keepsakes · NZ'],['n12','Goats Six Panel','A Quilt That Feels Like You · GB']];
+$('#wave').innerHTML=WAVE.map(w=>`<div class="card"><div class="im"><img src="${I('ad_'+w[0])}" alt="${esc(w[1])}" data-c="${esc(w[1]+' · '+w[2])}" loading="lazy"></div><div class="tx"><b style="font-size:14.5px">${esc(w[1])}</b><span class="meta">${esc(w[2])}</span></div></div>`).join('');
+
+// pages
+bars('#pagebars',PAGES.map(p=>[p[0]+' ('+p[2].split('-').reverse().join('/')+')',p[1]]),'r');
+
+// timeline
+const TL=[
+['16–20/10','Tạo những sản phẩm đầu tiên: bed set, runner, tree skirt (mã TAI cũ của Charming Tribe) và quilt theo bang. Ad đầu tiên chạy ngày 20/10: copy "Order here >>", giá $85 gạch còn $59.95.'],
+['22/10','Thêm add-on vào giỏ: shipping protection, bao bì, túi đựng chăn.'],
+['25/10–1/11','Ra loạt hoa bang + cardinal, Cabin Rhythm (thể thao), Patch-Block + câu đùa.'],
+['2–18/11','Tạo khoảng 20 page "Little Quilt …", mỗi page 300–410 ad.'],
+['5–10/11','Portraits in Cloth (5/11), Sampler (8/11), Six Panel (10/11). Chiến dịch <code>lqh_100quilt_test</code>.'],
+['12/11','Mở collection top 240 và chiến dịch <code>lqh_top240_expansion</code>, giá lên $69.95+, mở collection cho 7 loại sản phẩm mới.'],
+['13–20/11','<code>lqh_holiday_20261113_states</code>; tung áo khoác, thảm, sofa cover; <code>tree-skirts-from-quilts</code>.'],
+['23/11','<code>bestseller-video-20261123</code>: làm video và DCO cho mẫu thắng.'],
+['26–28/11','<code>americana-sampler-interests</code> (Bigfoot, Doll), <code>heritage-sampler-states</code>, <code>sold-655-wave4</code>.'],
+['29/11','<code>lqh02_intl_20261129</code>: ra NZ, IE, GB, CH với copy "We ship worldwide".'],
+['1–6/12','<code>matching-pieces-600</code>, <code>lqh01_push2000_20261205</code>, <code>personal-gap-01</code>, <code>all-seven</code>.'],
+['10/12','<code>matching-pieces-2-wave-4</code>: 1.000 runner và vỏ gối được tạo trong 2,5 giờ.']];
+$('#tl').innerHTML=TL.map(t=>`<div class="ev"><time>${t[0]}</time><p>${t[1]}</p></div>`).join('');
+
+// formats
+const FMT=[['ad_u1','Ảnh thiết kế phẳng','Phổ biến nhất. Chỉ có ảnh quilt, không mockup, không chữ chèn thêm.'],['ad_u3','Chăn gấp trên bàn gỗ','Dùng nhiều cho quilt theo bang: phòng có nắng, chăn gấp, tên bang nằm ở mặt trên.'],['ad_u12','Trên giường khung sắt','Mockup phòng ngủ đồng quê, dùng cho chó và nhóm DCO quốc tế.'],['top_6','DCO và video','Chỉ dành cho mẫu thắng; ghép nhiều ảnh, video lia máy khoảng 14 giây.']];
+$('#formats').innerHTML=FMT.map(f=>`<div class="card"><div class="im"><img src="${I(f[0])}" alt="${esc(f[1])}" data-c="${esc(f[1])}" loading="lazy"></div><div class="tx"><b>${esc(f[1])}</b><span class="meta">${esc(f[2])}</span></div></div>`).join('');
+
+// gens
+const GEN=[
+['Thế hệ 1','20/10 · state quilts','l1','Oklahoma Heritage Album Quilt Blanket - Order here >> https://littlequilthouse.com/products/td181026756','Link trần, headline là tên sản phẩm, mô tả "$85 → $59.95 Christmas Sale – Wrap up in Christmas Cozy". Vẫn chạy rank #5 sau 8 tuần.'],
+['Thế hệ 2','26/10 · bang, benefit','l10','Celebrate the places and traditions that make Illinois feel like home. The Land of Lincoln Heritage design brings local inspiration into colorful quilt-style artwork. This soft printed quilt blanket is made to order in five sizes.','Mỗi sản phẩm có 3 creative với headline khác nhau ("A Little Illinois Beauty", "Bring Illinois Home"). Có chữ "printed" và "made to order".'],
+['Thế hệ 3','12/11 · template top 240','u2','A thoughtful gift starts with something they love. Boston Terrier Portraits in Cloth Patch-Block brings a personal touch to a quilt blanket they can enjoy at home. Explore the design and sizes.','Hai headline luân phiên: "A Gift With a Personal Connection" và "A Quilt That Feels Like You". Chỉ thay tên sản phẩm; dễ nhân ra hàng nghìn ad. Bản quốc tế thêm "We ship worldwide".'],
+['Thế hệ 4','26–28/11 · quote-led','u14','“Silver skies, desert soul.” A seven-tier heritage sampler quilt made around Nevada. For the Nevada lover in your life.','Mở bằng slogan in trên chăn, rồi mô tả cấu trúc (7 tầng, 19 ô), chốt bằng người nhận. Ngắn, có tính cách riêng.'],
+['Thế hệ 5','11–12/12 · story về người nhận','n10','Give a driver a reminder that their everyday work is seen and valued. Familiar details make this quilt a personal nod to life on the road.','Headline như tựa truyện ngắn ("The Driver Behind the Delivery"); copy nói về người nhận, gần như không nói về sản phẩm.']];
+$('#gens').innerHTML=GEN.map(g=>`<div class="gen"><div class="when">${g[0]}<span>${esc(g[1])}</span></div><div><blockquote>${esc(g[3])}</blockquote><p class="small mut" style="margin:8px 0 0">${esc(g[4])}</p></div><img src="${I('ad_'+g[2])}" alt="${esc(g[0])}" data-c="${esc(g[0]+' · '+g[1])}" loading="lazy"></div>`).join('');
+
+// lightbox
+const lb=$('#lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');
+document.addEventListener('click',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.c!==undefined&&!lb.contains(t)){li.src=t.src;li.alt=t.alt;lp.textContent=t.dataset.c;lb.classList.add('on')}else if(lb.contains(t)){lb.classList.remove('on')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+// copy
+$('#cp').addEventListener('click',async()=>{const b=$('#cp');try{await navigator.clipboard.writeText($('#prompt').textContent);b.textContent='Đã copy'}catch(_){b.textContent='Không copy được, hãy bôi đen để copy'}setTimeout(()=>b.textContent='Copy prompt',2000)});
+}
+</script>
+</body>
+</html>

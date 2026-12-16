@@ -36,7 +36,7 @@ Sau khi cài, gõ lại `/plugin` bất cứ lúc nào để cập nhật khi c�
 ├── omegason-dropship/                    # plugin chính
 │   ├── .claude-plugin/plugin.json        # manifest plugin
 │   ├── commands/greenlight.md            # slash-command
-│   └── skills/                           # 29 skill (mỗi folder có SKILL.md)
+│   └── skills/                           # 34 skill (mỗi folder có SKILL.md)
 │       └── dropship-orchestrator/        # bộ điều phối + workflows/templates/config/knowledge
 ├── docs/                                 # playbook HTML + mẫu skill
 ├── scripts/                              # validate + sinh catalog

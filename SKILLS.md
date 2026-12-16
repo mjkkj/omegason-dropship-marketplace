@@ -1,6 +1,6 @@
 # Catalog Skill
 
-> Tự sinh bởi `scripts/generate_catalog.py`. Tổng: **32 skill**. Đừng sửa tay.
+> Tự sinh bởi `scripts/generate_catalog.py`. Tổng: **34 skill**. Đừng sửa tay.
 
 | Skill | Mô tả |
 |---|---|
@@ -11,6 +11,7 @@
 | `bigger-swings-writer` | Viết concept quảng cáo "cú xoay lớn" (bigger swings) — hook, angle, kịch bản & ad copy đầy đủ — đa dạng THẬT theo 4 cảm xúc (Human/Nostalgia/Savings/Social P... |
 | `brand-builder` | Build a complete, investor-grade brand kit for any DTC e-commerce brand — from strategy through 9-month execution plan — delivered as structured .md files. U... |
 | `clone-link-to-my-shopify` | Given ANY URL or uploaded HTML/JSX file, faithfully replicate the entire landing page as a Shopify product page that LOOKS like the source — same DOM structu... |
+| `competitor-store-plan` | Từ một bản teardown store đối thủ đã có (artifact của skill store-teardown, hoặc thư mục dữ liệu thô của nó), lập KẾ HOẠCH DỰNG STORE CẠNH TRANH đầy đủ: chiế... |
 | `creative-matrix-planner` | Từ một pid, dựng Ma trận Đa dạng Sáng tạo 4 trụ (Visual × Messaging × Persona × Format) và quota sản xuất theo bài toán volume/win-rate, rồi xuất một BATCH c... |
 | `docx` | "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: ... |
 | `dropship-orchestrator` | Điều phối 10 workflow Full-Stack Dropshipping từ research đến learning. Kích hoạt khi user nói về pipeline sản phẩm, "sản phẩm này đang ở bước nào", "chạy bư... |
@@ -34,5 +35,6 @@
 | `schedule` | "Create or update a scheduled task that runs automatically. Use when the user says things like \"every day\", \"each morning\", \"remind me in an hour\", \"r... |
 | `skill-creator` | Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize a... |
 | `store-intel` | Phân tích chuyên sâu một Shopify store từ link WinningHunter — bao gồm store info, creative strategy, hook framework, ad copy structure, ad format, audience ... |
+| `store-teardown` | Teardown (mổ xẻ) toàn diện một store Shopify đối thủ chỉ từ domain — mô hình kinh doanh, danh mục & bậc giá, test giá A/B, họ thiết kế, ngách, sản phẩm bán c... |
 | `ui-ux-pro-max` | "UI/UX design intelligence for web and mobile. Searchable local database with 84 styles, 192 color palettes, 74 font pairings, 192 product types, 98 UX guide... |
 | `xlsx` | "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing... |

@@ -1,0 +1,67 @@
+Giả định: CBO 53 USD mỗi ngày, 1 ad set, 10 ad ảnh phẳng, test 14 ngày; giá trị đơn 85 USD, biên gộp 70%, CPP hòa vốn 59.5 USD.
+  CPP thật của các mẫu: trung vị 107 USD; 22% mẫu là mẫu thắng thật (CPP thật ≤ hòa vốn).
+  Meta phân phối lệch: ad nhận nhiều nhất chiếm 42% tiền sau 14 ngày; số ad chi tới 37 USD: 2.5/10 ở ngày 7, 4.9/10 ở ngày 14.
+  Ad được Meta dồn tiền nhiều nhất trùng với mẫu tốt nhất thật trong 47% số lô.
+  Số đơn trung bình mỗi ad: 0.06 sau 1 ngày, 0.76 sau 7 ngày, 1.66 sau 14 ngày, 3.70 sau 30 ngày.
+
+[1] Chọn trọng số: tương quan thứ hạng giữa điểm ở từng tuổi và CPP thật (1,0 = xếp hạng đúng hoàn toàn)
+   1 ngày | chỉ CPM 0.074 | chỉ CTR 0.271 | chỉ CPC 0.276 | chỉ CPP 0.049 | tốt nhất trên lưới 0.288 (0.3, 0.5, 0.0, 0.2) | bộ đang dùng (0.2, 0.3, 0.3, 0.2) 0.288 | bằng nhau 0.287 | nặng CPP (0.1, 0.3, 0.3, 0.3) 0.283
+   7 ngày | chỉ CPM 0.357 | chỉ CTR 0.444 | chỉ CPC 0.479 | chỉ CPP 0.078 | tốt nhất trên lưới 0.492 (0.0, 0.2, 0.6, 0.2) | bộ đang dùng (0.2, 0.4, 0.2, 0.2) 0.492 | bằng nhau 0.487 | nặng CPP (0.1, 0.2, 0.2, 0.5) 0.441
+  14 ngày | chỉ CPM 0.426 | chỉ CTR 0.501 | chỉ CPC 0.543 | chỉ CPP 0.173 | tốt nhất trên lưới 0.563 (0.2, 0.4, 0.2, 0.2) | bộ đang dùng (0.2, 0.4, 0.2, 0.2) 0.563 | bằng nhau 0.555 | nặng CPP (0.1, 0.1, 0.2, 0.6) 0.433
+  30 ngày | chỉ CPM 0.492 | chỉ CTR 0.549 | chỉ CPC 0.602 | chỉ CPP 0.308 | tốt nhất trên lưới 0.630 (0.2, 0.5, 0.1, 0.2) | bộ đang dùng (0.1, 0.3, 0.3, 0.3) 0.626 | bằng nhau 0.623 | nặng CPP (0.1, 0.1, 0.1, 0.7) 0.442
+
+[2] Thư viện mốc theo tuổi (nhóm 37% ad tốt nhất ở ngày 30, đo lại ở từng tuổi)
+  mốc  1 ngày: CPM 30.25 | CTR 2.05% | CPC 1.48 | CPP 40.7   (trung bình mọi ad: CPM 30.86, CTR 1.57%, CPC 1.97, CPP 81.3)
+  mốc  7 ngày: CPM 22.70 | CTR 2.03% | CPC 1.12 | CPP 32.5   (trung bình mọi ad: CPM 24.53, CTR 1.76%, CPC 1.39, CPP 48.3)
+  mốc 14 ngày: CPM 21.92 | CTR 1.95% | CPC 1.12 | CPP 32.1   (trung bình mọi ad: CPM 23.55, CTR 1.74%, CPC 1.35, CPP 44.5)
+  mốc 30 ngày: CPM 21.71 | CTR 1.87% | CPC 1.16 | CPP 32.7   (trung bình mọi ad: CPM 23.15, CTR 1.70%, CPC 1.36, CPP 42.9)
+  Nếu dùng mốc 30 ngày cho mọi tuổi thay vì mốc đúng tuổi, điểm của cùng một ad bị lệch:
+    ad  1 ngày tuổi: điểm trung vị 69 với mốc đúng tuổi, 73 với mốc 30 ngày; tỷ lệ ad đạt từ 85 điểm: 14% so với 21%
+    ad  7 ngày tuổi: điểm trung vị 67 với mốc đúng tuổi, 70 với mốc 30 ngày; tỷ lệ ad đạt từ 85 điểm: 14% so với 18%
+    ad 14 ngày tuổi: điểm trung vị 65 với mốc đúng tuổi, 66 với mốc 30 ngày; tỷ lệ ad đạt từ 85 điểm: 14% so với 16%
+  Mốc ổn định sau bao nhiêu lô? Độ dao động của điểm mà một ad trung bình nhận được ở ngày 14, khi mốc dựng từ ít lô:
+     1 lô (10 ad): mốc nhóm 37% cho 96 điểm ±19 | mốc chỉ 1 ad tốt nhất cho 92 điểm ±25
+     3 lô (30 ad): mốc nhóm 37% cho 89 điểm ±12 | mốc chỉ 1 ad tốt nhất cho 74 điểm ±18
+    10 lô (100 ad): mốc nhóm 37% cho 86 điểm ±7 | mốc chỉ 1 ad tốt nhất cho 63 điểm ±15
+    30 lô (300 ad): mốc nhóm 37% cho 85 điểm ±4 | mốc chỉ 1 ad tốt nhất cho 53 điểm ±11
+
+[3] So các cách làm trên cùng một ngân sách test (14 ngày × 53 USD = 742 USD mỗi lô, 8000 lô, bộ số ngẫu nhiên khác với lúc chọn tham số).
+    'Tổng' = lãi gộp của 14 ngày test + lãi kỳ vọng khi chạy tiếp mỗi mẫu được chọn thêm 500 USD (tính bằng CPP thật). ± là sai số chuẩn.
+  A. Để Meta tự chọn (lấy 2 ad chi nhiều nhất)         tổng    579 ±14 | lãi test   262 | lãi scale   317 | số mẫu chọn 1.70 | chọn đúng  57% | bắt được  44% mẫu thắng
+  B. Chỉ nhìn CTR (ngày 7 giữ 4, lấy 2 ad CTR cao nhất) tổng    667 ±15 | lãi test   332 | lãi scale   335 | số mẫu chọn 1.54 | chọn đúng  61% | bắt được  43% mẫu thắng
+  C. Chỉ nhìn CPP (tắt ad chi 37 USD chưa có đơn)      tổng    580 ±14 | lãi test   253 | lãi scale   327 | số mẫu chọn 1.66 | chọn đúng  58% | bắt được  44% mẫu thắng
+  G. Điểm + cổng 37 USD (tắt khi <63, thắng khi ≥100)  tổng    611 ±14 | lãi test   270 | lãi scale   341 | số mẫu chọn 0.57 | chọn đúng  92% | bắt được  24% mẫu thắng
+  F. BẢN CHỐT: ngày 7 giữ 4 điểm cao nhất, thắng ≥85   tổng    737 ±14 | lãi test   332 | lãi scale   405 | số mẫu chọn 1.08 | chọn đúng  79% | bắt được  39% mẫu thắng
+  F1. Như F, trọng số bằng nhau                        tổng    737 ±14 | lãi test   332 | lãi scale   405 | số mẫu chọn 1.07 | chọn đúng  79% | bắt được  39% mẫu thắng
+  F2. Như F, trọng số nặng CPP                         tổng    717 ±14 | lãi test   329 | lãi scale   388 | số mẫu chọn 0.88 | chọn đúng  83% | bắt được  34% mẫu thắng
+  F3. Như F, dùng mốc 30 ngày cho mọi tuổi             tổng    738 ±14 | lãi test   332 | lãi scale   406 | số mẫu chọn 1.17 | chọn đúng  76% | bắt được  41% mẫu thắng
+  F4. Như F, không cắt ở ngày 7                        tổng    662 ±14 | lãi test   262 | lãi scale   400 | số mẫu chọn 1.13 | chọn đúng  76% | bắt được  40% mẫu thắng
+  F5. Như F, thêm cắt ở ngày 1 (giữ 8)                 tổng    736 ±14 | lãi test   340 | lãi scale   396 | số mẫu chọn 1.07 | chọn đúng  79% | bắt được  38% mẫu thắng
+  P. Chọn đúng hoàn toàn mẫu thắng thật, không cắt     tổng    969 ±15 | lãi test   262 | lãi scale   707 | số mẫu chọn 2.18 | chọn đúng 100% | bắt được 100% mẫu thắng
+
+[4] 'Tổng' khi đổi số ad giữ lại ở ngày 7 (dòng) và ngưỡng thắng ở ngày 14 (cột)
+             60     70     80     85     90    100    115
+      2     705    725    745    745    734    690    596
+      3     698    723    749    748    736    686    587
+      4     676    708    736    737    723    672    571
+      5     651    688    719    719    706    656    552
+      7     620    661    695    697    686    634    528
+     10     585    626    660    662    651    602    500
+
+[5] Độ nhạy theo giả định (sai số chuẩn mỗi ô khoảng ±14)
+  bấm nhiều ↔ mua nhiều, tương quan -0.3 Meta tự chọn   -71 | chỉ CTR   -24 | chỉ CPP   -30 | bản chốt    49 (chọn đúng 46%, bắt 37%) | chọn đúng hoàn toàn   249
+  bấm nhiều ↔ mua nhiều, tương quan +0.0 Meta tự chọn   232 | chỉ CTR   296 | chỉ CPP   251 | bản chốt   384 (chọn đúng 65%, bắt 39%) | chọn đúng hoàn toàn   587
+  bấm nhiều ↔ mua nhiều, tương quan +0.3 Meta tự chọn   579 | chỉ CTR   667 | chỉ CPP   580 | bản chốt   734 (chọn đúng 78%, bắt 39%) | chọn đúng hoàn toàn   969
+  bấm nhiều ↔ mua nhiều, tương quan +0.6 Meta tự chọn   956 | chỉ CTR  1080 | chỉ CPP   941 | bản chốt  1118 (chọn đúng 90%, bắt 39%) | chọn đúng hoàn toàn  1379
+  sức mua giữa các mẫu lệch 0.25     Meta tự chọn    62 | chỉ CTR   173 | chỉ CPP    38 | bản chốt   232 (chọn đúng 64%, bắt 49%) | chọn đúng hoàn toàn   324
+  sức mua giữa các mẫu lệch 0.45     Meta tự chọn   579 | chỉ CTR   667 | chỉ CPP   580 | bản chốt   731 (chọn đúng 79%, bắt 39%) | chọn đúng hoàn toàn   969
+  sức mua giữa các mẫu lệch 0.7      Meta tự chọn  1818 | chỉ CTR  1803 | chỉ CPP  1915 | bản chốt  1898 (chọn đúng 91%, bắt 30%) | chọn đúng hoàn toàn  2504
+  ngân sách 26 USD mỗi ngày          Meta tự chọn   370 | chỉ CTR   412 | chỉ CPP   364 | bản chốt   446 (chọn đúng 76%, bắt 30%) | chọn đúng hoàn toàn   801
+  ngân sách 53 USD mỗi ngày          Meta tự chọn   579 | chỉ CTR   667 | chỉ CPP   580 | bản chốt   737 (chọn đúng 78%, bắt 39%) | chọn đúng hoàn toàn   969
+  ngân sách 106 USD mỗi ngày         Meta tự chọn  1011 | chỉ CTR  1150 | chỉ CPP  1040 | bản chốt  1269 (chọn đúng 82%, bắt 47%) | chọn đúng hoàn toàn  1353
+  Meta dồn tiền, số mũ 0.0           Meta tự chọn    40 | chỉ CTR   337 | chỉ CPP   280 | bản chốt   447 (chọn đúng 68%, bắt 55%) | chọn đúng hoàn toàn   559
+  Meta dồn tiền, số mũ 2.5           Meta tự chọn   441 | chỉ CTR   576 | chỉ CPP   448 | bản chốt   664 (chọn đúng 75%, bắt 47%) | chọn đúng hoàn toàn   822
+  Meta dồn tiền, số mũ 5.0           Meta tự chọn   579 | chỉ CTR   667 | chỉ CPP   580 | bản chốt   733 (chọn đúng 78%, bắt 39%) | chọn đúng hoàn toàn   969
+  Meta dồn tiền, số mũ 8.0           Meta tự chọn   614 | chỉ CTR   686 | chỉ CPP   620 | bản chốt   751 (chọn đúng 81%, bắt 36%) | chọn đúng hoàn toàn  1014
+  chạy tiếp 250 USD mỗi mẫu được chọn Meta tự chọn   420 | chỉ CTR   499 | chỉ CPP   417 | bản chốt   535 (chọn đúng 79%, bắt 39%) | chọn đúng hoàn toàn   616
+  chạy tiếp 1000 USD mỗi mẫu được chọn Meta tự chọn   896 | chỉ CTR  1002 | chỉ CPP   908 | bản chốt  1142 (chọn đúng 79%, bắt 39%) | chọn đúng hoàn toàn  1676

@@ -1,0 +1,11 @@
+name,age_days,spend,impressions,link_clicks,purchases
+LIN-T06-001_flat,7,39.62,1335,20,1
+LIN-T01-002_flat,7,16.09,719,6,0
+LIN-T03-003_flat,7,20.77,735,9,0
+LIN-T08-004_flat,7,14.39,477,2,0
+DAC-T08-001_flat,7,62.19,2140,34,1
+DAC-T09-002_flat,7,110.76,5130,84,2
+DAC-T10-003_flat,7,55.66,3129,47,2
+DAC-T01-004_flat,7,17.63,538,5,0
+CAR-T10-001_flat,7,13.42,504,4,0
+CAR-T04-002_flat,7,20.45,679,10,0
